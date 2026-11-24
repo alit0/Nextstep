@@ -5,6 +5,9 @@ import App from './components/App.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
 import DataDeletionPage from './pages/DataDeletionPage.jsx'
 import './index.css'
+import { initAnalytics } from './lib/analytics.js'
+
+initAnalytics();
 
 // Crear router con las flags futuras para evitar advertencias
 const router = createBrowserRouter(
