@@ -6,7 +6,8 @@ import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
 // Importar imagen con metadatos para mejor optimización
 import contactImage from '../../assets/img/calzado-mano.jpg?width=1200&format=webp';
-import './contact.css'; // Importar estilos específicos para contacto
+import './contact.css';
+import { whatsappUrl } from '../../lib/whatsapp.js'; // Importar estilos específicos para contacto
 
 /**
  * Componente Contact - Sección de contacto con formulario accesible
@@ -31,10 +32,7 @@ function Contact() {
                 </div>
                 <div className="contact-text">
                   <strong>Ubicación:</strong>
-                  <a href="https://www.google.com/maps/place/Kinedep/@-34.3514327,-58.8018714,17z/data=!4m15!1m8!3m7!1s0x95bb61bbe3f9ee8b:0xbb5d68b0bcf79b15!2sAlberdi+608,+B1625GWN+Bel%C3%A9n+de+Escobar,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.3514372!4d-58.7992965!16s%2Fg%2F11l_4lnjl6!3m5!1s0x95bb610039989dc1:0x56278c146b1bcc81!8m2!3d-34.3514372!4d-58.7992965!16s%2Fg%2F11w_zl0p0y?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><address>Alberdi 608, Belén de Escobar, Buenos Aires</address></a>
-                  <a href="https://www.google.com/maps/place/Chingolo+480,+B1624+CHQ,+Provincia+de+Buenos+Aires/@-34.4293693,-58.5967327,17z/data=!3m1!4b1!4m6!3m5!1s0x95bca5ae0833eeb9:0xa8f220d623bc1ac1!8m2!3d-34.4293738!4d-58.5941578!16s%2Fg%2F11j2p91c6z?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><address>Chingolo 480, Tigre, Buenos Aires</address></a>
-                  <a href="https://www.google.com/maps/place/Complejo+VOHE/@-34.4354686,-58.8320217,17z/data=!4m15!1m8!3m7!1s0x95bc9c27fdb5d489:0x2b45803c4238d710!2sR.+Caama%C3%B1o+1370,+B1631BVB+La+Lonja,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.4354731!4d-58.8294468!16s%2Fg%2F11sxx52ssk!3m5!1s0x95bc9c27f989ebe1:0x5e43d230bf31e42!8m2!3d-34.4355932!4d-58.8292178!16s%2Fg%2F11bz0x5mhg?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><address>R. Caamaño 1370, Pilar, Buenos Aires</address></a>
-                  <a href="https://www.google.com/maps/place/Virrey+del+Pino+2428,+C1426+EGQ,+Cdad.+Aut%C3%B3noma+de+Buenos+Aires/@-34.566289,-58.4577957,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb5d0381639cd:0x29bbe39288e03962!8m2!3d-34.5662935!4d-58.4529248!16s%2Fg%2F11xd4nknmp?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><address>Virrey del pino 2428, Belgrano, CABA</address></a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Col%C3%B3n+365%2C+Bel%C3%A9n+de+Escobar%2C+Buenos+Aires" target="_blank" rel="noopener noreferrer"><address>Colón 365 (planta alta), Belén de Escobar, Buenos Aires</address></a>
 
                 </div>
               </div>
@@ -44,8 +42,8 @@ function Contact() {
                   <FontAwesomeIcon icon={faPhone} aria-hidden="true" className="contact-icon" />
                 </div>
                 <div className="contact-text">
-                  <strong>Teléfono:</strong>
-                  <a href="tel:+541140898343" aria-label="Llamar al teléfono +54 11 40898343">+54 11 40898343</a>
+                  <strong>WhatsApp:</strong>
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al +54 11 2401-1312">+54 11 2401-1312</a>
                 </div>
               </div>                      
               
