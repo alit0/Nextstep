@@ -2,9 +2,9 @@
 // Tools load only in production builds and only when they have an ID,
 // so local dev sessions never pollute the data.
 
-// Public project ID (visible in the page source anyway); env var overrides it.
+// Public IDs (visible in the page source anyway); env vars override them.
 const CLARITY_ID = import.meta.env.VITE_CLARITY_ID || 'zj5dmax8ic';
-const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
+const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || '1454377656763738';
 
 function loadClarity(id) {
   (function (c, l, a, r, i, t, y) {
