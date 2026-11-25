@@ -1,8 +1,9 @@
 // Analytics bootstrap: Microsoft Clarity + Meta Pixel.
-// Each tool loads only when its ID is set at build time (.env / .env.production),
-// so local dev and builds without IDs send nothing.
+// Tools load only in production builds and only when they have an ID,
+// so local dev sessions never pollute the data.
 
-const CLARITY_ID = import.meta.env.VITE_CLARITY_ID;
+// Public project ID (visible in the page source anyway); env var overrides it.
+const CLARITY_ID = import.meta.env.VITE_CLARITY_ID || 'zj5dmax8ic';
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
 
 function loadClarity(id) {
@@ -46,8 +47,10 @@ export function trackWhatsAppClick(location) {
 }
 
 export function initAnalytics() {
-  if (CLARITY_ID) loadClarity(CLARITY_ID);
-  if (META_PIXEL_ID) loadMetaPixel(META_PIXEL_ID);
+  if (import.meta.env.PROD) {
+    if (CLARITY_ID) loadClarity(CLARITY_ID);
+    if (META_PIXEL_ID) loadMetaPixel(META_PIXEL_ID);
+  }
 
   // One delegated listener covers every WhatsApp link, current and future.
   document.addEventListener('click', (event) => {
