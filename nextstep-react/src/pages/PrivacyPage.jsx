@@ -7,12 +7,8 @@ import '../components/sections/privacy-policy.css';
 import '../components/sections/privacy-navigation.css';
 
 function PrivacyPage() {
-  // Obtener la fecha actual en formato localizado para español
-  const currentDate = new Date().toLocaleDateString('es-AR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
+  // Fixed date: update it whenever the policy text changes.
+  const lastUpdated = '26 de noviembre de 2026';
 
   return (
     <div className="privacy-page-container">
@@ -29,19 +25,20 @@ function PrivacyPage() {
           <h2 id="privacy-title" className="section-title">
             <FontAwesomeIcon icon={faShieldAlt} className="privacy-icon" /> Política de Privacidad
           </h2>
-          <p className="section-subtitle">Última actualización: {currentDate}</p>
+          <p className="section-subtitle">Última actualización: {lastUpdated}</p>
           
           <div className="privacy-content">
             <div className="privacy-section">
               <h3>1. Información General</h3>
               <p>
-                Nextstep ("nosotros", "nuestro" o "la aplicación") respeta tu privacidad y se compromete a proteger 
-                tus datos personales. Esta política de privacidad describe cómo recopilamos, usamos, almacenamos y 
-                protegemos tu información cuando utilizas nuestro bot de Messenger para empresas.
+                Esta política explica qué datos tuyos recibimos en Nextstep ("nosotros"), para qué los usamos y
+                cómo los cuidamos, tanto cuando entras a nuestro sitio web next-step.com.ar como cuando usas
+                nuestro bot de Messenger.
               </p>
               <p>
                 <strong>Información de contacto:</strong><br />
                 Email: plantillasnextstep@gmail.com<br />
+                Sitio web: next-step.com.ar<br />
                 Aplicación: Nextstep Bot de Messenger
               </p>
             </div>
@@ -61,6 +58,9 @@ function PrivacyPage() {
                 <li>Datos de uso del bot (frecuencia de uso, comandos utilizados)</li>
                 <li>Información técnica (tipo de dispositivo, hora de acceso)</li>
                 <li>Datos de interacción con el bot</li>
+                <li>Cuando navegas el sitio, datos de uso: qué páginas abres, dónde haces clic, desde qué
+                  dispositivo y navegador entras y desde qué zona aproximada. Los recibimos a través de las
+                  herramientas que se explican en la sección 5</li>
               </ul>
             </div>
             
@@ -89,7 +89,37 @@ function PrivacyPage() {
             </div>
             
             <div className="privacy-section">
-              <h3>5. Almacenamiento y Seguridad</h3>
+              <h3>5. Cookies y Herramientas de Medición del Sitio Web</h3>
+              <p>
+                El sitio usa cookies de dos servicios externos. Nos sirven para saber cómo se usa la página y si
+                nuestros anuncios funcionan.
+              </p>
+              <ul>
+                <li>
+                  <strong>Microsoft Clarity</strong>, de Microsoft, graba cómo se mueven los visitantes por el
+                  sitio y arma mapas de calor con los clics. Lo usamos para mejorar el diseño de la página.
+                  Microsoft explica qué hace con esos datos en su <a href="https://privacy.microsoft.com/es-es/privacystatement" target="_blank" rel="noopener noreferrer">declaración de privacidad</a>.
+                </li>
+                <li>
+                  El <strong>píxel de Meta</strong>, de la empresa dueña de Facebook e Instagram, registra cada
+                  visita y cada clic en el botón de WhatsApp. Lo usamos para medir nuestros anuncios en esas
+                  redes. Meta lo explica en su <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">política de privacidad</a>.
+                </li>
+              </ul>
+              <p>
+                No les enviamos a estas herramientas tu nombre, tu teléfono ni datos sobre tu salud. Si nos
+                escribes por WhatsApp desde el sitio, esa conversación queda además sujeta a la política de
+                privacidad de WhatsApp.
+              </p>
+              <p>
+                Puedes bloquear o borrar las cookies desde la configuración de tu navegador. Para decidir qué
+                datos usa Meta en los anuncios que ves, entra a la configuración de anuncios de tu cuenta de
+                Facebook o Instagram.
+              </p>
+            </div>
+
+            <div className="privacy-section">
+              <h3>6. Almacenamiento y Seguridad</h3>
               <ul>
                 <li>Implementamos medidas de seguridad técnicas y organizativas apropiadas</li>
                 <li>Los datos se almacenan de forma segura y se accede a ellos solo cuando es necesario</li>
@@ -98,7 +128,7 @@ function PrivacyPage() {
             </div>
             
             <div className="privacy-section">
-              <h3>6. Tus Derechos</h3>
+              <h3>7. Tus Derechos</h3>
               <p>Tienes derecho a:</p>
               <ul>
                 <li>Acceder a tu información personal</li>
@@ -107,11 +137,11 @@ function PrivacyPage() {
                 <li>Oponerte al procesamiento de tus datos</li>
                 <li>Solicitar la portabilidad de tus datos</li>
               </ul>
-              <p>Para ejercer estos derechos, contáctanos en: romero.sbn@gmail.com</p>
+              <p>Para ejercer estos derechos, contáctanos en: plantillasnextstep@gmail.com</p>
             </div>
             
             <div className="privacy-section">
-              <h3>7. Eliminación de Datos</h3>
+              <h3>8. Eliminación de Datos</h3>
               <p>
                 Puedes solicitar la eliminación de tus datos en cualquier momento. 
                 Para más información, consulta nuestras <Link to="/eliminacion-datos/">Instrucciones de Eliminación de Datos de Usuario</Link>.
@@ -119,7 +149,7 @@ function PrivacyPage() {
             </div>
             
             <div className="privacy-section">
-              <h3>8. Menores de Edad</h3>
+              <h3>9. Menores de Edad</h3>
               <p>
                 Nuestro servicio no está dirigido a menores de 13 años. No recopilamos conscientemente 
                 información personal de menores de 13 años.
@@ -127,7 +157,7 @@ function PrivacyPage() {
             </div>
             
             <div className="privacy-section">
-              <h3>9. Cambios en esta Política</h3>
+              <h3>10. Cambios en esta Política</h3>
               <p>
                 Nos reservamos el derecho de actualizar esta política de privacidad. 
                 Te notificaremos sobre cambios significativos a través del bot o por email.
@@ -135,7 +165,7 @@ function PrivacyPage() {
             </div>
             
             <div className="privacy-section">
-              <h3>10. Contacto</h3>
+              <h3>11. Contacto</h3>
               <p>
                 Si tienes preguntas sobre esta política de privacidad, contáctanos en:<br />
                 Email: plantillasnextstep@gmail.com
@@ -144,8 +174,7 @@ function PrivacyPage() {
             
             <div className="privacy-footer">
               <p>
-                Esta política de privacidad cumple con las regulaciones aplicables de protección de datos, 
-                incluyendo GDPR y normativas locales.
+                Tratamos tus datos según la Ley 25.326 de Protección de Datos Personales de Argentina.
               </p>
             </div>
           </div>

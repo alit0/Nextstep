@@ -64,7 +64,7 @@ function DataDeletionPage() {
               <h3>3. Cómo Solicitar la Eliminación</h3>
               <h4>Método 1: Email Directo</h4>
               <ul>
-                <li>Envía un email a: romero.sbn@gmail.com</li>
+                <li>Envía un email a: plantillasnextstep@gmail.com</li>
                 <li>Asunto: "Solicitud de Eliminación de Datos - Nextstep"</li>
                 <li>Incluye: Tu nombre de usuario de Messenger o cualquier información que nos ayude a identificar tu cuenta</li>
               </ul>
@@ -139,7 +139,7 @@ function DataDeletionPage() {
               <h3>9. Soporte y Consultas</h3>
               <p>Si tienes preguntas sobre el proceso de eliminación de datos:</p>
               <ul>
-                <li>Email: romero.sbn@gmail.com</li>
+                <li>Email: plantillasnextstep@gmail.com</li>
                 <li>Responderemos a tu consulta dentro de 48 horas hábiles</li>
               </ul>
             </div>
