@@ -47,7 +47,8 @@ export function trackWhatsAppClick(location) {
 }
 
 export function initAnalytics() {
-  if (import.meta.env.PROD) {
+  // __PRERENDER__ is set by scripts/prerender.mjs while saving static HTML.
+  if (import.meta.env.PROD && !window.__PRERENDER__) {
     if (CLARITY_ID) loadClarity(CLARITY_ID);
     if (META_PIXEL_ID) loadMetaPixel(META_PIXEL_ID);
   }

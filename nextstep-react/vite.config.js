@@ -29,6 +29,12 @@ function staticRoutePages() {
         mkdirSync(`${outDir}/${path}`, { recursive: true });
         writeFileSync(`${outDir}/${path}/index.html`, html);
       }
+
+      // Stamp the sitemap with the build date so Google sees fresh lastmod values.
+      const today = new Date().toISOString().slice(0, 10);
+      const sitemap = readFileSync(`${outDir}/sitemap.xml`, 'utf8')
+        .replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`);
+      writeFileSync(`${outDir}/sitemap.xml`, sitemap);
     },
   };
 }
