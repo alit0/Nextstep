@@ -150,7 +150,7 @@ function App() {
             <div className="footer-info">
               <p>&copy; {new Date().getFullYear()} Next Step - Plantillas Digitalizadas a Medida</p>
               <p>
-                <Link to="/politicas" className="footer-link">Política de Privacidad</Link>
+                <Link to="/politicas/" className="footer-link">Política de Privacidad</Link>
               </p>
             </div>
             <div className="footer-social">

@@ -114,7 +114,7 @@ function PrivacyPage() {
               <h3>7. Eliminación de Datos</h3>
               <p>
                 Puedes solicitar la eliminación de tus datos en cualquier momento. 
-                Para más información, consulta nuestras <Link to="/eliminacion-datos">Instrucciones de Eliminación de Datos de Usuario</Link>.
+                Para más información, consulta nuestras <Link to="/eliminacion-datos/">Instrucciones de Eliminación de Datos de Usuario</Link>.
               </p>
             </div>
             

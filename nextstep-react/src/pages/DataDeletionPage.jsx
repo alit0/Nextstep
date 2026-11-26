@@ -25,7 +25,7 @@ function DataDeletionPage() {
           <Link to="/" className="back-button">
             <FontAwesomeIcon icon={faArrowLeft} /> Volver al inicio
           </Link>
-          <Link to="/politicas" className="secondary-button">
+          <Link to="/politicas/" className="secondary-button">
             Ir a Política de Privacidad
           </Link>
         </div>
