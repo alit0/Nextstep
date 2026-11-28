@@ -37,6 +37,7 @@ src/scripts/      Comportamiento en el navegador, un módulo por sección
   stepbot/search.js buscador puro, sin DOM (testeable con Node)
   stepbot/ui.js     interfaz del asistente; carga los datos recién cuando alguien lo usa
   analytics.js      Clarity + píxel de Meta, solo en next-step.com.ar
+integrations/csp.mjs  arma la Content-Security-Policy al compilar
 src/styles/global.css  tokens del sistema de diseño y estilos
 src/icons/        los 8 íconos Phosphor que usa el sitio, como SVG (licencia MIT)
 public/           robots.txt, .htaccess, favicons, og-image, logos
@@ -86,8 +87,16 @@ Revisión de solo lectura con un subagente, más `npm audit` (0 vulnerabilidades
 - El mapa de Google manda solo el origen como referer.
 - La analítica no carga fuera de next-step.com.ar ni con navegadores automatizados.
 
-Pendiente: una Content-Security-Policy, empezando en modo `Report-Only` (hay scripts inline: JSON-LD y `js-motion`,
-y terceros: Clarity, Meta, Google Maps).
+- **Content-Security-Policy**, por ahora en modo `Report-Only`. La arma `integrations/csp.mjs` al terminar
+  `astro build`: busca los scripts inline en `dist/`, calcula su hash SHA-256 y escribe la política en
+  `dist/.htaccess` en lugar de `__CSP__`. Si mañana cambia el script `js-motion`, el hash se actualiza solo.
+  Permite lo propio, Clarity, el píxel de Meta y el mapa de Google; `object-src 'none'`. Los estilos
+  usan `'unsafe-inline'` porque Astro mete el CSS en bloques `<style>`.
+  La prueba e2e manda la política **en modo bloqueante**, así que cualquier violación hace fallar el test.
+  Se comprobó también al revés: sin el hash, Chrome bloquea el script.
+  Para pasar a modo bloqueante (cambiar `-Report-Only` por nada en `public/.htaccess`): abrir el sitio publicado,
+  donde sí cargan Clarity y Meta, y confirmar que la consola no muestra avisos de CSP. Los dominios de Clarity
+  y Meta salen de su documentación, no de una prueba con la analítica cargada: NO VERIFICADO hasta ese paso.
 
 ## Mediciones (Lighthouse 12.8.2, compilación local, 27/11/2026)
 

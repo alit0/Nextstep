@@ -19,9 +19,13 @@ async function resolveFile(urlPath) {
   try { if ((await stat(file)).isFile()) return [200, file]; } catch { /* missing */ }
   return [404, join(DIST, '404.html')];
 }
+// The CSP from dist/.htaccess is sent ENFORCED here, so any violation shows up as a console error.
+const CSP = (await readFile(join(DIST, '.htaccess'), 'utf8')).match(/Content-Security-Policy-Report-Only "([^"]+)"/)[1];
 const server = createServer(async (req, res) => {
   const [status, file] = await resolveFile(req.url);
-  res.writeHead(status, { 'Content-Type': MIME[extname(file)] || 'application/octet-stream' });
+  const headers = { 'Content-Type': MIME[extname(file)] || 'application/octet-stream' };
+  if (extname(file) === '.html') headers['Content-Security-Policy'] = CSP;
+  res.writeHead(status, headers);
   res.end(await readFile(file));
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));

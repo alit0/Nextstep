@@ -28,4 +28,7 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Filled in at build time by integrations/csp.mjs. Report-Only until the real site (with
+  # Clarity and the Meta Pixel loaded) shows no violations in the browser console.
+  Header always set Content-Security-Policy-Report-Only "__CSP__"
 </IfModule>

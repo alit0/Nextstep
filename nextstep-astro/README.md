@@ -35,6 +35,7 @@ El diseño es el que aprobó Marcos el 27 de noviembre de 2026 (archivo de Penpo
 | Textos legales | `src/pages/politicas.astro`, `src/pages/eliminacion-datos.astro` (solo con OK) |
 | Colores, tipografías, espaciados | `src/styles/global.css` (tokens en `:root`) |
 | Dibujos de pies y plantilla | `src/scripts/art.js` y `src/scripts/foot-geometry.js` |
+| Dominios externos permitidos (CSP) | `integrations/csp.mjs`; se escribe en `dist/.htaccess` al compilar |
 
 Una pregunta frecuente tiene esta forma:
 

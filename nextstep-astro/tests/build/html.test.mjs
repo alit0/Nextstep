@@ -84,3 +84,15 @@ test('llms.txt, robots.txt, sitemap and .htaccess are published', () => {
   assert.ok(existsSync(new URL('sitemap-index.xml', dist)));
   assert.match(read('.htaccess'), /ErrorDocument 404 \/404\.html/);
 });
+
+test('.htaccess carries a CSP that allows every inline script in the build', async () => {
+  const { inlineScriptHashes } = await import('../../integrations/csp.mjs');
+  const htaccess = read('.htaccess');
+  assert.ok(!htaccess.includes('__CSP__'), 'placeholder was replaced');
+  const policy = htaccess.match(/Content-Security-Policy-Report-Only "([^"]+)"/)?.[1];
+  assert.ok(policy, 'CSP header present');
+  assert.match(policy, /object-src 'none'/);
+  for (const file of Object.keys(PAGES)) {
+    for (const hash of inlineScriptHashes(read(file))) assert.ok(policy.includes(hash), `${file}: ${hash} allowed`);
+  }
+});
