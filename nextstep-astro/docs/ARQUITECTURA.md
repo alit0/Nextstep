@@ -141,4 +141,8 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Hostinger AI Audit** (hPanel → CDN → Auditoría de IA, revisado el 27/11): 0 de 58 rastreadores bloqueados. En las
   últimas 24 h entraron con 200 Claude-User (6), OAI-SearchBot (4), GPTBot (3) y ClaudeBot (2). El 429 que reciben
   GPTBot y meta-externalagent en una prueba con identidad simulada es la CDN rechazando impostores, no un bloqueo.
-- **Search Console**: no hay verificación por etiqueta en el código; puede estar hecha por DNS. NO VERIFICADO.
+- **Search Console** (revisado el 27/11): la propiedad de dominio `next-step.com.ar` está verificada (por DNS, por eso
+  no hay etiqueta en el código). Tiene cargado el `/sitemap.xml` viejo (leído el 25/11, 3 páginas), que ahora redirige
+  a `/sitemap-index.xml`. Indexación: 1 página indexada; sin indexar, 1 "página con redirección" y 1 "duplicada sin
+  canónica" (del sitio anterior; el nuevo declara canonical en todas). Pendiente: enviar `sitemap-index.xml` y pedir
+  la indexación de la home y `/preguntas/` (requiere OK de Ale).
