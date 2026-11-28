@@ -135,7 +135,7 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Horarios**: el JSON-LD no incluye horario porque solo sabemos "jueves, mañana y tarde". Con los horarios
   exactos se suma `openingHoursSpecification`.
 - **Imagen para redes (`og-image.jpg`)**: es la del sitio anterior. Conviene una nueva con el diseño actual.
-- **Política de privacidad**: habla del bot de Messenger y no de Stepbot. Agregar un párrafo requiere OK (texto legal).
+- **Política de privacidad**: la sección 2.3 (Stepbot) se publicó el 27/11 con OK de Ale. Siguen las menciones al bot de Messenger, que según Ale nunca se usó; sacarlas requiere OK (texto legal).
 - **Fecha de "Eliminación de datos"**: el sitio anterior mostraba la fecha del día; aquí es la de compilación.
   NO VERIFICADO cuál es la fecha real del texto.
 - **Hostinger AI Audit**: un bot que se hizo pasar por GPTBot recibió 429. Revisar en hPanel que los bots de
