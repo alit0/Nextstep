@@ -5,7 +5,7 @@ import { gsap, reduce, mobile } from '../motion.js';
 import { iconSvg } from '../../icons/index.js';
 import { SOLE, TOES } from '../foot-geometry.js';
 import { track } from '../analytics.js';
-import { whatsappUrl } from '../../data/site.js';
+import { whatsappUrl, business } from '../../data/site.js';
 
 const TOP = ['precio-estudio', 'chicos-edad', 'demora', 'donde', 'obra-social', 'calzado'];
 const TOP_MOBILE = TOP.concat(['molestan', 'duracion']);
@@ -95,7 +95,7 @@ function answer(f, byId) {
 }
 function noMatch(q) {
   const link = esc(whatsappUrl('Hola Marcos, tengo una consulta: ' + q));
-  bot(`<p>No encontré esa pregunta. Escribile a Marcos y te responde por WhatsApp.</p>
+  bot(`<p>No encontré esa pregunta. Escribile por WhatsApp: te responde ${business.professional}, a cargo de tu evaluación.</p>
     <a class="btn btn-primary cb-wa" href="${link}" target="_blank" rel="noopener" data-wa-location="stepbot">${icon('whatsapp')}Preguntar por WhatsApp</a>
     <small>Se abre WhatsApp con tu pregunta ya escrita.</small>`);
 }
@@ -134,7 +134,7 @@ async function open() {
   track('stepbot_open');
   if (!greeted) {
     greeted = true;
-    bot('<p>Hola, soy Stepbot, el asistente virtual de Next Step. Respondo las preguntas frecuentes; para tu caso puntual, Marcos te atiende por WhatsApp.</p><p>Escribí tu duda o tocá una de estas preguntas. También podés ver <a href="/preguntas/">todas las preguntas</a>.</p>');
+    bot('<p>Hola, soy Stepbot, el asistente virtual de Next Step. Respondo las preguntas frecuentes; para tu caso puntual, te atiende ' + business.professional + ' por WhatsApp.</p><p>Escribí tu duda o tocá una de estas preguntas. También podés ver <a href="/preguntas/">todas las preguntas</a>.</p>');
     const { byId } = await loadData();
     chips(mobile() ? TOP_MOBILE : TOP, null, byId);
   }

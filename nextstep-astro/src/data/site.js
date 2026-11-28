@@ -6,7 +6,9 @@ export const SITE_URL = 'https://next-step.com.ar';
 export const business = {
   name: 'Next Step',
   legalName: 'Next Step – Plantillas a medida y estudio de la pisada',
-  professional: 'Marcos, kinesiólogo',
+  // Marcos holds two degrees (Lic. en Kinesiología y Fisiatría, Lic. en Terapia Física);
+  // he chose the shorter, better-known one for the site (2026-11-28).
+  professional: 'Marcos Villarreal, licenciado en kinesiología',
   yearsOfExperience: 14,
   email: 'plantillasnextstep@gmail.com',
   phoneDisplay: '+54 11 2401-1312',

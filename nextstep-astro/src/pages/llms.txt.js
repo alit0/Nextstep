@@ -8,7 +8,7 @@ export function GET() {
   const a = business.address;
   const text = `# ${business.name}
 
-> Estudio de la pisada y plantillas a medida en ${a.city}, Buenos Aires, Argentina. ${business.professional} con ${business.yearsOfExperience} años de experiencia: estudia cómo pisás en una plataforma digital (baropodometría) y diseña la plantilla para tu pie.
+> Estudio de la pisada y plantillas a medida en ${a.city}, Buenos Aires, Argentina. ${business.professional}, con ${business.yearsOfExperience} años de experiencia: estudia cómo pisás en una plataforma digital (baropodometría) y diseña la plantilla para tu pie.
 
 ## Datos de contacto
 - Dirección: ${a.street}, ${a.city}. ${a.entrance}
