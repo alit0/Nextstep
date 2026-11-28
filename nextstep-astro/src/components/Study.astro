@@ -12,7 +12,7 @@ import { steps } from '../data/content.js';
       {steps.map((s, i) => (
         <li class="step" data-step={i}>
           <div class="scene" aria-hidden="true" set:html={scene(i)} />
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="h3">{s.title}</h3>
           <p>{s.text}</p>
         </li>

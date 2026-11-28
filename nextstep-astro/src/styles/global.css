@@ -338,3 +338,6 @@ html.js-motion .hero-art .foot-anim { opacity: 0; }
 html.js-motion .hero-art .ring, html.js-motion .hero-art .dot, html.js-motion .hero-art .lbl-t,
 html.js-motion .hero-art .lbl-s, html.js-motion .hero-art .mk { opacity: 0; }
 html.js-motion .hero-art .outline, html.js-motion .hero-art .leader { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* Touch target: small text links still get 24 px of height. */
+.faq-all a { display: inline-block; padding: 4px 0; }

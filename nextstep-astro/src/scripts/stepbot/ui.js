@@ -25,7 +25,7 @@ function loadData() {
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = (name) => `<i class="ph">${iconSvg(name)}</i>`;
-const avatar = '<span class="cb-av"><img src="/assets/isologo.png" alt="" width="22" height="17"></span>';
+const avatar = '<span class="cb-av"><img src="/assets/isologo.webp" alt="" width="22" height="17"></span>';
 
 // Two little footprints that take a few steps inside the launcher's avatar.
 const print = (cls, t) => `<g class="cb-ft ${cls}"><g transform="${t}"><path d="${SOLE}"/>${TOES.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`).join('')}</g></g>`;
