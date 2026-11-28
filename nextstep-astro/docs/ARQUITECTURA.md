@@ -72,6 +72,23 @@ tests/            unit (Node), build (HTML generado), e2e (Chrome)
 - La clase `js-motion` se pone antes del primer pintado para que el hero no muestre su estado final y luego salte.
 - Menú, acordeones y Stepbot se manejan con teclado; Escape cierra.
 
+## Seguridad (revisión del 27/11/2026)
+
+Revisión de solo lectura con un subagente, más `npm audit` (0 vulnerabilidades). Lo aplicado:
+
+- Todo texto que escribe la persona en Stepbot pasa por `esc()` antes de llegar al HTML. El link de WhatsApp
+  usa `encodeURIComponent` y un esquema `https://wa.me/` fijo.
+- El panel de Stepbot lleva `data-clarity-mask`: lo que la gente escribe (puede ser un dato de salud) no queda
+  en las grabaciones de Clarity. Conviene además poner Clarity en modo estricto desde su panel.
+- El píxel de Meta tiene `autoConfig` apagado: solo registra los eventos que mandamos.
+- `.htaccess` fuerza HTTPS, manda HSTS (sin `preload` por ahora), `nosniff`, `Referrer-Policy`,
+  `X-Frame-Options` y `Permissions-Policy`.
+- El mapa de Google manda solo el origen como referer.
+- La analítica no carga fuera de next-step.com.ar ni con navegadores automatizados.
+
+Pendiente: una Content-Security-Policy, empezando en modo `Report-Only` (hay scripts inline: JSON-LD y `js-motion`,
+y terceros: Clarity, Meta, Google Maps).
+
 ## Mediciones (Lighthouse 12.8.2, compilación local, 27/11/2026)
 
 | Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
