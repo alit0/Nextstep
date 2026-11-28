@@ -1,0 +1,35 @@
+---
+// Fixed header (desktop links + the one persistent CTA) and the mobile menu overlay.
+import Icon from './Icon.astro';
+import { nav, whatsappUrl, business } from '../data/site.js';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+// On other pages the section links point back to the home page.
+const href = (h: string) => (home ? h : `/${h}`);
+---
+<header class="nav" data-wa-area="header">
+  <div class="wrap nav-in">
+    <a class="brand" href={home ? '#top' : '/'} aria-label="Next Step, inicio"><img src="/assets/logo.png" alt="Next Step" width="158" height="48" /></a>
+    <nav class="nav-links" aria-label="Secciones">
+      {nav.filter((n) => !n.mobileOnly).map((n) => <a href={href(n.href)}>{n.label}</a>)}
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <Icon name="list" class="i-list" /><Icon name="x" class="i-x" />
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-wa-area="menu" hidden>
+  <nav class="menu-links" aria-label="Secciones">
+    {nav.map((n) => <a href={href(n.href)}>{n.label}</a>)}
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+    <p class="small muted">{business.address.street} · {business.address.city}</p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/menu.js';
+</script>

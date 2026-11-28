@@ -1,0 +1,32 @@
+---
+// Eight frequent questions on the home page; the full list is on /preguntas/ and in Stepbot.
+import Icon from './Icon.astro';
+import { FAQ } from '../data/faq.js';
+import { homeFaqIds } from '../data/content.js';
+const items = homeFaqIds.map((id) => FAQ.find((f) => f.id === id)).filter(Boolean);
+---
+<section class="sec" id="preguntas">
+  <div class="wrap split split-top">
+    <div>
+      <h2 class="h2">Preguntas frecuentes</h2>
+      <p class="muted">Las que más nos hacen por WhatsApp, respondidas por Marcos.</p>
+      <button class="faq-more" type="button" data-open-chat>¿Otra duda? Preguntale a Stepbot</button>
+      <p class="small faq-all"><a href="/preguntas/">Ver las {FAQ.length} preguntas</a></p>
+    </div>
+    <div class="acc" data-acc="faq">
+      {items.map((f, i) => (
+        <div class:list={['acc-item', { 'is-open': i === 0 }]}>
+          <button class="acc-q" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+            <span>{f.q}</span><Icon name="plus" class="i-plus" /><Icon name="minus" class="i-minus" />
+          </button>
+          <div class="acc-a"><p>{f.a}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { accordion, $ } from '../scripts/motion.js';
+  accordion($('[data-acc="faq"]'), { toggle: true });
+</script>

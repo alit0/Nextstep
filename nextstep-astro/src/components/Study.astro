@@ -1,0 +1,27 @@
+---
+// "Del primer paso a tu plantilla": pinned on desktop, swipe carousel on phones.
+import { scene } from '../scripts/art.js';
+import { steps } from '../data/content.js';
+---
+<section class="sec estudio" id="estudio">
+  <div class="wrap">
+    <h2 class="h2">Del primer paso a tu plantilla.</h2>
+    <p class="lead">Así es tu turno, de principio a fin.</p>
+    <div class="progress" aria-hidden="true"><span class="progress-fill"></span>{steps.map(() => <i />)}</div>
+    <ol class="steps" id="steps">
+      {steps.map((s, i) => (
+        <li class="step" data-step={i}>
+          <div class="scene" aria-hidden="true" set:html={scene(i)} />
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h3">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="dots" aria-hidden="true">{steps.map((_, i) => <i class:list={{ on: i === 0 }} />)}</div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/study.js';
+</script>

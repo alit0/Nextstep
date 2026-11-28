@@ -1,0 +1,51 @@
+// Business facts used across the site: one place to change an address, a price or a day.
+// Source: Marcos' answers (relevamiento 2026-11-24) and Ale's confirmations (2026-11-27).
+
+export const SITE_URL = 'https://next-step.com.ar';
+
+export const business = {
+  name: 'Next Step',
+  legalName: 'Next Step – Plantillas a medida y estudio de la pisada',
+  professional: 'Marcos, kinesiólogo',
+  yearsOfExperience: 14,
+  email: 'plantillasnextstep@gmail.com',
+  phoneDisplay: '+54 11 2401-1312',
+  phoneE164: '+5491124011312',
+  whatsappNumber: '5491124011312',
+  address: {
+    street: 'Colón 365, planta alta',
+    city: 'Belén de Escobar',
+    region: 'Buenos Aires',
+    postalCode: 'B1625',
+    country: 'AR',
+    entrance: 'Entrás por la puerta de vidrio de AZ Odontología, al lado de Gastroenterología Norte.',
+  },
+  // Coordinates of Colón 365 as Google Maps shows them.
+  geo: { lat: -34.350036, lng: -58.7927953 },
+  days: 'Días de atención: jueves, mañana y tarde.',
+  otherDays: '¿No podés ese día? Escribinos: Marcos puede organizarse para otro día o ir a tu domicilio con el escáner.',
+  areaServed: ['Escobar', 'Garín', 'Maschwitz', 'Pilar', 'Campana', 'CABA'],
+  social: {
+    instagram: 'https://www.instagram.com/nextsteep',
+    facebook: 'https://www.facebook.com/profile.php?id=61564477432169',
+  },
+  rating: { value: '4,7', countLabel: 'más de 80 reseñas' },
+  // Google Maps search for the listing. Replace with the listing's "Share" link when Marcos sends it.
+  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Next%20Step%20Plantillas%20Ortop%C3%A9dicas%20Col%C3%B3n%20365%20Bel%C3%A9n%20de%20Escobar',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Col%C3%B3n%20365%2C%20Bel%C3%A9n%20de%20Escobar&z=16&output=embed',
+};
+
+export const BOOKING_MESSAGE = 'Hola Marcos, quiero pedir un turno';
+
+export function whatsappUrl(message = BOOKING_MESSAGE) {
+  return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export const nav = [
+  { href: '#dolores', label: 'Qué te duele' },
+  { href: '#estudio', label: 'El estudio' },
+  { href: '#plantilla', label: 'La plantilla', mobileOnly: true },
+  { href: '#precios', label: 'Precios' },
+  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#turnos', label: 'Turnos' },
+];

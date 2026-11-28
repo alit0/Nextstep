@@ -1,0 +1,23 @@
+---
+// "Pedí tu turno": days, address, entrance, CTA and the map.
+import { business, whatsappUrl } from '../data/site.js';
+const { address, areaServed } = business;
+const places = `${areaServed.slice(0, -1).join(', ')} y ${areaServed.at(-1)}`;
+---
+<section class="sec turnos" id="turnos">
+  <div class="wrap split">
+    <div class="t-info">
+      <p class="eyebrow eyebrow-light">Turnos</p>
+      <h2 class="h2">Pedí tu turno</h2>
+      <p class="t-days">{business.days}</p>
+      <p>{business.otherDays}</p>
+      <p class="h3">{address.street} · {address.city}</p>
+      <p>{address.entrance}</p>
+      <a class="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+      <p class="small"><a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a> · Nos visitan desde {places}.</p>
+    </div>
+    <div class="t-media">
+      <iframe class="map" title={`Mapa: ${address.street}, ${address.city}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={business.mapEmbedUrl}></iframe>
+    </div>
+  </div>
+</section>

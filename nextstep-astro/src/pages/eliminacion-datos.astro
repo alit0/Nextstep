@@ -1,0 +1,104 @@
+---
+// Data deletion instructions: verbatim from the current site (src/pages/DataDeletionPage.jsx),
+// required by Meta for the Messenger bot. Legal text: change it only with Ale's explicit OK.
+// The React page printed today's date as "last updated"; here it is the build date (NO VERIFICADO
+// as the real date of the text — pending decision).
+import Page from '../layouts/Page.astro';
+const updated = new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Page title="Eliminación de datos · Next Step" description="Cómo pedir la eliminación de tus datos personales en Next Step.">
+  <h1 class="h2">Instrucciones para la Eliminación de Datos de Usuario</h1>
+  <p class="updated">Última actualización: {updated}</p>
+
+  <h2>1. Tu Derecho a la Eliminación de Datos</h2>
+  <p>Como usuario de Nextstep, tienes derecho a solicitar la eliminación de tus datos personales en cualquier momento. Respetamos tu privacidad y facilitamos este proceso.</p>
+
+  <h2>2. Qué Datos se Eliminarán</h2>
+  <p>Cuando solicites la eliminación de tus datos, procederemos a eliminar:</p>
+  <ul>
+    <li>Todos los mensajes intercambiados con el bot</li>
+    <li>Tu información de perfil almacenada</li>
+    <li>Historial de interacciones y conversaciones</li>
+    <li>Datos de uso y preferencias</li>
+    <li>Cualquier otra información personal asociada a tu cuenta</li>
+  </ul>
+
+  <h2>3. Cómo Solicitar la Eliminación</h2>
+  <h3>Método 1: Email Directo</h3>
+  <ul>
+    <li>Envía un email a: plantillasnextstep@gmail.com</li>
+    <li>Asunto: "Solicitud de Eliminación de Datos - Nextstep"</li>
+    <li>Incluye: Tu nombre de usuario de Messenger o cualquier información que nos ayude a identificar tu cuenta</li>
+  </ul>
+  <h3>Método 2: A través del Bot</h3>
+  <p>Contacta directamente a través del bot de Messenger y solicita la eliminación de tus datos.</p>
+
+  <h2>4. Información Requerida para la Solicitud</h2>
+  <p>Para procesar tu solicitud de eliminación, necesitamos:</p>
+  <ul>
+    <li>Tu nombre completo</li>
+    <li>Nombre de usuario de Messenger</li>
+    <li>Fecha aproximada de cuando comenzaste a usar el bot</li>
+    <li>Cualquier información adicional que nos ayude a verificar tu identidad</li>
+  </ul>
+
+  <h2>5. Proceso de Eliminación</h2>
+  <h3>Confirmación (24-48 horas)</h3>
+  <ul>
+    <li>Recibirás una confirmación de que hemos recibido tu solicitud</li>
+    <li>Verificaremos tu identidad si es necesario</li>
+  </ul>
+  <h3>Eliminación (Hasta 30 días)</h3>
+  <ul>
+    <li>Procederemos a eliminar todos tus datos de nuestros sistemas</li>
+    <li>Te enviaremos una confirmación una vez completado el proceso</li>
+  </ul>
+  <h3>Verificación</h3>
+  <ul>
+    <li>Realizaremos verificaciones internas para asegurar la eliminación completa</li>
+    <li>Los datos se eliminan de todos nuestros sistemas, incluyendo copias de seguridad</li>
+  </ul>
+
+  <h2>6. Excepciones</h2>
+  <p>Podríamos conservar cierta información si:</p>
+  <ul>
+    <li>Es requerido por ley</li>
+    <li>Es necesario para resolver disputas legales pendientes</li>
+    <li>Es información agregada y anonimizada que no te identifica personalmente</li>
+  </ul>
+
+  <h2>7. Consecuencias de la Eliminación</h2>
+  <p>Una vez eliminados tus datos:</p>
+  <ul>
+    <li>No podrás acceder a conversaciones pasadas</li>
+    <li>Perderás cualquier configuración personalizada</li>
+    <li>Será necesario comenzar desde cero si decides usar el bot nuevamente</li>
+  </ul>
+
+  <h2>8. Reactivación</h2>
+  <p>Si decides usar Nextstep nuevamente después de eliminar tus datos:</p>
+  <ul>
+    <li>Será tratado como un usuario completamente nuevo</li>
+    <li>No tendremos acceso a ninguna información o conversación anterior</li>
+    <li>Deberás configurar nuevamente cualquier preferencia</li>
+  </ul>
+
+  <h2>9. Soporte y Consultas</h2>
+  <p>Si tienes preguntas sobre el proceso de eliminación de datos:</p>
+  <ul>
+    <li>Email: plantillasnextstep@gmail.com</li>
+    <li>Responderemos a tu consulta dentro de 48 horas hábiles</li>
+  </ul>
+
+  <h2>10. Cumplimiento Legal</h2>
+  <p>Este proceso de eliminación cumple con:</p>
+  <ul>
+    <li>Reglamento General de Protección de Datos (GDPR)</li>
+    <li>Ley de Protección de Datos Personales local aplicable</li>
+    <li>Políticas de privacidad de Facebook/Meta</li>
+  </ul>
+
+  <p class="note"><strong>Nota Importante:</strong> La eliminación de datos es permanente e irreversible. Asegúrate de guardar cualquier información importante antes de solicitar la eliminación.</p>
+  <p>Para cualquier consulta adicional, no dudes en contactarnos en: plantillasnextstep@gmail.com</p>
+  <p><a href="/politicas/">Ir a Política de Privacidad</a></p>
+</Page>

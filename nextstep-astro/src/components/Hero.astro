@@ -1,0 +1,28 @@
+---
+import { hero } from '../scripts/art.js';
+import { whatsappUrl, business } from '../data/site.js';
+---
+<section class="hero" data-wa-area="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Plantillas a medida · {business.address.city}</p>
+      <h1 class="display">Leemos tu pisada antes de diseñar tu plantilla.</h1>
+      <p class="lead">Un kinesiólogo estudia cómo pisás en una plataforma digital y diseña la plantilla para tu pie.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+        <a class="btn btn-ghost" href="#estudio">Ver cómo es el estudio</a>
+      </div>
+      <p class="trust"><strong>{business.rating.value} ★</strong> en Google · {business.rating.countLabel}</p>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true" set:html={hero()} />
+  </div>
+  <ol class="zone-legend wrap" aria-label="Zonas del pie">
+    <li><b>1 · Metatarsos</b><span>Descargamos</span></li>
+    <li><b>2 · Arco</b><span>Sostenemos</span></li>
+    <li><b>3 · Talón</b><span>Amortiguamos</span></li>
+  </ol>
+</section>
+
+<script>
+  import '../scripts/hero.js';
+</script>

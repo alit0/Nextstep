@@ -1,0 +1,7 @@
+---
+import { iconSvg } from '../icons/index.js';
+
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+---
+<i class:list={['ph', cls]} set:html={iconSvg(name)} />

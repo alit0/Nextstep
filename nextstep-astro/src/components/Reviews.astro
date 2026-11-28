@@ -1,0 +1,31 @@
+---
+// Real Google reviews in an endless carousel that yields to the reader.
+import Icon from './Icon.astro';
+import { reviews } from '../data/content.js';
+import { business } from '../data/site.js';
+const url = business.googleReviewsUrl;
+---
+<section class="sec sec-alt" id="resenas">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2 class="h2">Lo que dicen quienes ya caminan con su plantilla.</h2>
+      <a class="score" href={url} target="_blank" rel="noopener"><b>{business.rating.value}</b><span>★★★★★<br />Más de 80 reseñas en Google</span></a>
+    </div>
+  </div>
+  <div class="reviews" id="reviews" tabindex="0" aria-label="Reseñas de pacientes en Google. Se desplazan solas; pasá el mouse o deslizá para frenarlas.">
+    <div class="rev-track">
+      {reviews.map((r) => (
+        <a class="review" href={url} target="_blank" rel="noopener">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <blockquote>“{r.text}”</blockquote>
+          <span class="rev-by">{r.by} · Google</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="wrap"><a class="rev-all" href={url} target="_blank" rel="noopener">Ver todas las reseñas en Google <Icon name="arrow-up-right" /></a></div>
+</section>
+
+<script>
+  import '../scripts/reviews.js';
+</script>
