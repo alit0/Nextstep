@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# Next Step — sitio web
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio de Next Step (plantillas a medida y estudio de la pisada, Belén de Escobar): next-step.com.ar.
+Está hecho con Astro y se publica como HTML estático. Cada página llega armada, así que
+Google y los buscadores de IA leen todo el contenido sin ejecutar JavaScript.
+
+El diseño es el que aprobó Marcos el 27 de noviembre de 2026 (archivo de Penpot "Nuevo Archivo 1").
+
+## Requisitos
+
+- Node 22.23 o más nuevo (probado con Node 24).
+- Google Chrome instalado: las pruebas de punta a punta lo usan y no descargan otro navegador.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm install` | Instala las dependencias. |
+| `npm run dev` | Servidor de desarrollo en http://localhost:4321 con recarga en vivo. |
+| `npm run build` | Genera el sitio en `dist/`. Eso es lo que se sube al hosting. |
+| `npm run preview` | Sirve `dist/` para revisarlo como en producción. |
+| `npm test` | Pruebas unitarias: buscador de Stepbot y datos. |
+| `npm run test:build` | Compila y revisa el HTML generado: metadatos, datos estructurados, contenido sin JavaScript. |
+| `npm run test:e2e` | Recorre el sitio en Chrome (escritorio y celular): animaciones, Stepbot, carrusel, menú, 404. |
+| `npm run test:all` | Las tres anteriores en orden. Correrlas antes de cada commit importante. |
+
+## Dónde se cambia cada cosa
+
+| Quiero cambiar… | Archivo |
+|---|---|
+| Dirección, teléfono, días de atención, redes, link de reseñas | `src/data/site.js` |
+| Precios, reseñas, dolores, pasos del estudio, calzado | `src/data/content.js` |
+| Preguntas frecuentes (Stepbot, página `/preguntas/` y `llms.txt`) | `src/data/faq.js` |
+| Qué preguntas se ven en la home | `homeFaqIds` en `src/data/content.js` |
+| Textos legales | `src/pages/politicas.astro`, `src/pages/eliminacion-datos.astro` (solo con OK) |
+| Colores, tipografías, espaciados | `src/styles/global.css` (tokens en `:root`) |
+| Dibujos de pies y plantilla | `src/scripts/art.js` y `src/scripts/foot-geometry.js` |
+
+Una pregunta frecuente tiene esta forma:
+
+```js
+{ id: 'futbol', q: '¿Hacen plantillas para botines de fútbol?', a: 'Sí. …', k: 'futbol botines tapones', r: ['calzado'] }
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`k` son palabras extra para que Stepbot la encuentre y `r` son preguntas relacionadas (ids existentes).
+`npm test` avisa si un id está repetido o si un relacionado no existe.
 
-## 🚀 Project Structure
+## Publicar
 
-Inside of your Astro project, you'll see the following folders and files:
+`npm run build` y subir el contenido de `dist/` a la carpeta pública del hosting (Hostinger).
+El `.htaccess` incluido redirige www a la versión sin www, sirve la página 404 propia y define el caché.
+Nada se publica sin el OK de Ale: destino, operación y credencial explícitos.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Más
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Arquitectura, decisiones y pendientes: [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md)
+- Diagrama: `D:\Proyectos\nextstep\diagrama\arquitectura-sitio-astro.html`

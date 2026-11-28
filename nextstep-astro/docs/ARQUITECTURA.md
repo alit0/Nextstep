@@ -1,0 +1,102 @@
+# Arquitectura del sitio de Next Step
+
+Última revisión: 27 de noviembre de 2026.
+
+## Por qué Astro
+
+El sitio anterior era React + Vite con un prerender propio. Google lo leía bien, pero el navegador
+descargaba e hidrataba React para una página que no lo necesita. La investigación del 27/11
+(`research/tecnologia-seo-geo-2026-11-27.md`, con capturas) dejó tres datos que definen la elección:
+
+- Los bots de OpenAI, Anthropic, Perplexity y Meta **no ejecutan JavaScript**: leen el HTML crudo
+  (estudio de Vercel, diciembre de 2024). Solo Gemini (vía Googlebot) y Applebot arman la página.
+- Google dejó de mostrar el resultado enriquecido de preguntas frecuentes en mayo de 2026, pero las
+  respuestas en texto siguen siendo lo que las IA citan.
+- En datos de campo de 2023 publicados por Astro, Astro fue el único framework con más de la mitad de
+  sus sitios aprobando Core Web Vitals (Next.js, alrededor de 1 de cada 4). El dato es viejo y lo publica
+  el propio Astro: sirve como indicio, no como prueba.
+
+Astro genera HTML estático por defecto y solo manda JavaScript donde hace falta (animaciones,
+carrusel, Stepbot). El prototipo aprobado ya era HTML, CSS y JS, así que la migración fue casi directa.
+
+## Capas
+
+```
+src/data/         Hechos del negocio y contenido (lo que más cambia)
+  site.js           dirección, teléfono, días, redes, link de reseñas, whatsappUrl()
+  content.js        dolores, pasos, calzado, precios, condiciones, reseñas, preguntas de la home
+  faq.js            114 preguntas frecuentes (fuente única de Stepbot, /preguntas/ y llms.txt)
+src/layouts/      Base.astro (metadatos, Open Graph, JSON-LD, fuentes, analítica) y Page.astro (páginas de texto)
+src/components/   Una sección por componente: Header, Hero, Pains, Study, Insole, Pricing, Reviews, Faq, Booking, Footer, FloatingButtons, Icon
+src/pages/        index, preguntas, politicas, eliminacion-datos, 404, llms.txt
+src/scripts/      Comportamiento en el navegador, un módulo por sección
+  motion.js         GSAP + ScrollTrigger + Lenis y ayudas compartidas (una sola instancia)
+  art.js            dibujos SVG (se ejecuta al compilar, no en el navegador)
+  foot-geometry.js  forma del pie, compartida por art.js y el botón de Stepbot
+  hero.js, pain.js, study.js, insole.js, pricing.js, reviews.js, menu.js
+  stepbot/search.js buscador puro, sin DOM (testeable con Node)
+  stepbot/ui.js     interfaz del asistente; carga los datos recién cuando alguien lo usa
+  analytics.js      Clarity + píxel de Meta, solo en next-step.com.ar
+src/styles/global.css  tokens del sistema de diseño y estilos
+src/icons/        los 8 íconos Phosphor que usa el sitio, como SVG (licencia MIT)
+public/           robots.txt, .htaccess, favicons, og-image, logos
+tests/            unit (Node), build (HTML generado), e2e (Chrome)
+```
+
+## Flujo de datos
+
+1. Al compilar, cada componente lee `src/data/` y escribe HTML. Los dibujos de pies y plantilla
+   salen de `art.js` como SVG dentro del HTML: no hay saltos de diseño (CLS) ni trabajo extra en el navegador.
+2. En el navegador, cada sección carga su módulo. Todos importan `motion.js`, que se ejecuta una sola vez.
+3. Stepbot crea su botón al cargar, pero las 114 preguntas y el buscador se descargan recién cuando
+   alguien pasa el mouse, toca o abre el chat.
+4. Analítica: se carga solo en el dominio real y nunca con navegadores automatizados.
+   Envía páginas vistas, clics a WhatsApp (con la sección) y conteos de Stepbot
+   (`stepbot_open`, `stepbot_answer`, `stepbot_no_match`). **Nunca** envía el texto que escribe la persona.
+
+## SEO y buscadores de IA
+
+- Cada página: título, descripción, canonical, Open Graph y un solo `h1`.
+- JSON-LD `MedicalBusiness` en todas las páginas (dirección, coordenadas, teléfono, email, ofertas con
+  precio, zona atendida, redes) y `FAQPage` en `/preguntas/`.
+- `/preguntas/` publica las 114 respuestas como texto, con un buscador que usa el mismo motor que Stepbot.
+- `robots.txt` permite todo y nombra a los bots de búsqueda de IA.
+- `/llms.txt` se genera desde los mismos datos, así nunca queda desactualizado.
+- `.htaccess`: www → sin www, 404 real (el sitio anterior devolvía la home con código 200) y caché largo solo
+  para los archivos con hash de `/_astro/`.
+
+## Movimiento y accesibilidad
+
+- Solo se animan transform, opacity y stroke-dashoffset.
+- Con "reducir movimiento" se muestra el estado final, sin animaciones ni scroll suave.
+- La clase `js-motion` se pone antes del primer pintado para que el hero no muestre su estado final y luego salte.
+- Menú, acordeones y Stepbot se manejan con teclado; Escape cierra.
+
+## Mediciones (Lighthouse 12.8.2, compilación local, 27/11/2026)
+
+| Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|---|
+| Inicio | Celular | 98 | 97 | 100 | 100 |
+| Inicio | Escritorio | 100 | 97 | 100 | 100 |
+| Preguntas | Celular | 98 | 100 | — | 100 |
+| Políticas | Celular | 99 | 100 | — | 100 |
+
+Inicio en celular: LCP 2,1 s, TBT 0 ms, CLS 0,029. Son mediciones de laboratorio en local; los datos
+reales de campo (CrUX) aparecerán en Search Console unas semanas después de publicar.
+
+## Decisiones y pendientes
+
+- **Pasos del estudio atenuados**: los pasos que todavía no llegaron se ven al 25 % durante la animación.
+  Lighthouse lo marca como poco contraste. Es el diseño aprobado; se puede subir la opacidad si se prioriza
+  la accesibilidad.
+- **Link de reseñas**: hoy es una búsqueda de Google Maps. Reemplazar por el link "Compartir" de la ficha
+  (`googleReviewsUrl` en `site.js`) cuando Marcos lo pase.
+- **Horarios**: el JSON-LD no incluye horario porque solo sabemos "jueves, mañana y tarde". Con los horarios
+  exactos se suma `openingHoursSpecification`.
+- **Imagen para redes (`og-image.jpg`)**: es la del sitio anterior. Conviene una nueva con el diseño actual.
+- **Política de privacidad**: habla del bot de Messenger y no de Stepbot. Agregar un párrafo requiere OK (texto legal).
+- **Fecha de "Eliminación de datos"**: el sitio anterior mostraba la fecha del día; aquí es la de compilación.
+  NO VERIFICADO cuál es la fecha real del texto.
+- **Hostinger AI Audit**: un bot que se hizo pasar por GPTBot recibió 429. Revisar en hPanel que los bots de
+  búsqueda de IA no estén bloqueados (NO VERIFICADO desde acá).
+- **Search Console**: no hay verificación por etiqueta en el código; puede estar hecha por DNS. NO VERIFICADO.
