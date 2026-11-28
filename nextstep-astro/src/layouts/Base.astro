@@ -65,6 +65,8 @@ const jsonLd = JSON.stringify([businessSchema, ...schema]).replace(/</g, '\\u003
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   <meta name="theme-color" content="#1B7F75" />
+  <!-- Light-only design: stops Chrome's automatic dark theme from recoloring the page. -->
+  <meta name="color-scheme" content="only light" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="/favicon-96x96.png" />
