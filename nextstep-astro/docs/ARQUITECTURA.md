@@ -138,6 +138,7 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Textos legales**: el 27/11, con OK de Ale, se sumó Stepbot a la política de privacidad y se sacó el bot de
   Messenger (nunca se usó) de las dos páginas legales. Eliminación de datos ahora cubre WhatsApp, email y las
   herramientas de medición, y su fecha es fija (27/11/2026), ya no la de compilación.
-- **Hostinger AI Audit**: un bot que se hizo pasar por GPTBot recibió 429. Revisar en hPanel que los bots de
-  búsqueda de IA no estén bloqueados (NO VERIFICADO desde acá).
+- **Hostinger AI Audit** (hPanel → CDN → Auditoría de IA, revisado el 27/11): 0 de 58 rastreadores bloqueados. En las
+  últimas 24 h entraron con 200 Claude-User (6), OAI-SearchBot (4), GPTBot (3) y ClaudeBot (2). El 429 que reciben
+  GPTBot y meta-externalagent en una prueba con identidad simulada es la CDN rechazando impostores, no un bloqueo.
 - **Search Console**: no hay verificación por etiqueta en el código; puede estar hecha por DNS. NO VERIFICADO.
