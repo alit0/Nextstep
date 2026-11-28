@@ -1,9 +1,17 @@
 /* Next Step design system (Penpot token set "nextstep") */
+/* Metric-matched fallbacks: text keeps the same size and line breaks while Inter and Outfit load,
+   so the page does not jump (CLS). Values measured against Arial with fontTools (2026-11-28). */
+@font-face { font-family: 'Inter Fallback'; font-weight: 400; src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 106.17%; ascent-override: 91.24%; descent-override: 22.72%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Roboto Bold');
+  size-adjust: 101.18%; ascent-override: 95.74%; descent-override: 23.84%; line-gap-override: 0%; }
+@font-face { font-family: 'Outfit Fallback'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Roboto Bold');
+  size-adjust: 93.72%; ascent-override: 106.71%; descent-override: 27.74%; line-gap-override: 0%; }
 :root {
   --teal: #26A599; --teal-700: #1B7F75; --teal-50: #E8F5F3; --graphite: #515151;
   --ink: #262626; --muted: #6B6B6B; --line: #E2E6E5; --bg: #F6F7F6; --surface: #FFFFFF; --dark: #1F2423;
   --data-mid: #F2C14E; --data-high: #E4572E; --ring-low: #CFEDE8;
-  --display: 'Outfit', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --display: 'Outfit', 'Outfit Fallback', system-ui, sans-serif; --body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --container: 1200px; --gutter: 24px; --r-md: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
