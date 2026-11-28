@@ -26,6 +26,8 @@ function loadMetaPixel(id) {
     t.src = v; s = b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t, s);
   })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  // No automatic button/metadata capture: only the events we send explicitly.
+  window.fbq('set', 'autoConfig', false, id);
   window.fbq('init', id);
   window.fbq('track', 'PageView');
 }

@@ -1,6 +1,10 @@
 # Hostinger (Apache). Static Astro build: every page is a real file.
 RewriteEngine On
 
+# Always HTTPS (no page or WhatsApp link is ever served in clear text).
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://next-step.com.ar%{REQUEST_URI} [R=301,L]
+
 # One canonical host: www -> apex (avoids duplicate pages in Google)
 RewriteCond %{HTTP_HOST} ^www\.next-step\.com\.ar$ [NC]
 RewriteRule ^(.*)$ https://next-step.com.ar/$1 [R=301,L]
@@ -22,4 +26,6 @@ ErrorDocument 404 /404.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>

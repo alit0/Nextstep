@@ -40,6 +40,8 @@ invite.setAttribute('role', 'status');
 const panel = el('section', 'cb-panel');
 panel.setAttribute('role', 'dialog');
 panel.setAttribute('aria-label', 'Stepbot, asistente de preguntas frecuentes');
+// What people type may be health data: keep the whole panel out of Clarity's session recordings.
+panel.setAttribute('data-clarity-mask', 'true');
 panel.innerHTML = `
   <header class="cb-head">${avatar}<div><b>Stepbot</b><span>Asistente virtual de Next Step</span></div>
     <button class="cb-close" type="button" aria-label="Cerrar">${icon('x')}</button></header>
