@@ -144,5 +144,6 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Search Console** (revisado el 27/11): la propiedad de dominio `next-step.com.ar` está verificada (por DNS, por eso
   no hay etiqueta en el código). Tiene cargado el `/sitemap.xml` viejo (leído el 25/11, 3 páginas), que ahora redirige
   a `/sitemap-index.xml`. Indexación: 1 página indexada; sin indexar, 1 "página con redirección" y 1 "duplicada sin
-  canónica" (del sitio anterior; el nuevo declara canonical en todas). Pendiente: enviar `sitemap-index.xml` y pedir
-  la indexación de la home y `/preguntas/` (requiere OK de Ale).
+  canónica" (del sitio anterior; el nuevo declara canonical en todas).
+  Con OK de Ale, el 27/11 se envió `https://next-step.com.ar/sitemap-index.xml` y se pidió la indexación de la home
+  (ya indexada con la versión vieja) y de `/preguntas/` (Google todavía no la conocía). Revisar en unos días.
