@@ -51,7 +51,7 @@ const businessSchema = {
     price: p.amount,
     priceCurrency: 'ARS',
   })),
-  sameAs: [business.social.instagram, business.social.facebook],
+  sameAs: [business.social.instagram, business.social.facebook, business.googleReviewsUrl],
 };
 // JSON-LD goes inside <script>: escape '<' so no value can close the tag early.
 const jsonLd = JSON.stringify([businessSchema, ...schema]).replace(/</g, '\\u003c');

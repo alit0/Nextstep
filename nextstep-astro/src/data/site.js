@@ -32,8 +32,10 @@ export const business = {
     facebook: 'https://www.facebook.com/profile.php?id=61564477432169',
   },
   rating: { value: '4,7', countLabel: 'más de 80 reseñas' },
-  // Google Maps search for the listing. Replace with the listing's "Share" link when Marcos sends it.
-  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Next%20Step%20Plantillas%20Ortop%C3%A9dicas%20Col%C3%B3n%20365%20Bel%C3%A9n%20de%20Escobar',
+  // Official Google Business Profile links, taken from the profile manager (2026-11-28).
+  // Profile: opens the listing in Maps. Review: opens the "write a review" dialog.
+  googleReviewsUrl: 'https://g.page/r/CfqO54unxBOyEBM',
+  googleWriteReviewUrl: 'https://g.page/r/CfqO54unxBOyEBM/review',
   mapEmbedUrl: 'https://maps.google.com/maps?q=Col%C3%B3n%20365%2C%20Bel%C3%A9n%20de%20Escobar&z=16&output=embed',
 };
 
