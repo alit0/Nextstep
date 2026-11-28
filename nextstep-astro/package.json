@@ -9,7 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:build": "astro build && node --test \"tests/build/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "test:all": "npm test && npm run test:build && npm run test:e2e"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -18,5 +22,8 @@
     "astro": "^7.4.13",
     "gsap": "^3.12.5",
     "lenis": "^1.1.13"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
   }
 }
