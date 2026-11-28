@@ -11,7 +11,6 @@ const items = homeFaqIds.map((id) => FAQ.find((f) => f.id === id)).filter(Boolea
       <h2 class="h2">Preguntas frecuentes</h2>
       <p class="muted">Las que más nos hacen por WhatsApp, respondidas por Marcos.</p>
       <button class="faq-more" type="button" data-open-chat>¿Otra duda? Preguntale a Stepbot</button>
-      <p class="small faq-all"><a href="/preguntas/">Ver las {FAQ.length} preguntas</a></p>
     </div>
     <div class="acc" data-acc="faq">
       {items.map((f, i) => (
