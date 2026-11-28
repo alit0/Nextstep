@@ -1,44 +1,41 @@
 ---
-// Data deletion instructions: verbatim from the current site (src/pages/DataDeletionPage.jsx),
-// required by Meta for the Messenger bot. Legal text: change it only with Ale's explicit OK.
-// The React page printed today's date as "last updated"; here it is the build date (NO VERIFICADO
-// as the real date of the text — pending decision).
+// Data deletion instructions. Based on the React site (src/pages/DataDeletionPage.jsx); on 2026-11-27,
+// with Ale's OK, the Messenger bot (never used) was removed and the page now covers the real channels:
+// WhatsApp, email and the site's measurement tools. Legal text: change it only with Ale's explicit OK.
 import Page from '../layouts/Page.astro';
-const updated = new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
+import { business } from '../data/site.js';
 ---
 <Page title="Eliminación de datos · Next Step" description="Cómo pedir la eliminación de tus datos personales en Next Step.">
   <h1 class="h2">Instrucciones para la Eliminación de Datos de Usuario</h1>
-  <p class="updated">Última actualización: {updated}</p>
+  <p class="updated">Última actualización: 27 de noviembre de 2026</p>
 
   <h2>1. Tu Derecho a la Eliminación de Datos</h2>
-  <p>Como usuario de Nextstep, tienes derecho a solicitar la eliminación de tus datos personales en cualquier momento. Respetamos tu privacidad y facilitamos este proceso.</p>
+  <p>Si nos escribiste o te atendimos en Nextstep, tienes derecho a solicitar la eliminación de tus datos personales en cualquier momento. Respetamos tu privacidad y facilitamos este proceso.</p>
 
   <h2>2. Qué Datos se Eliminarán</h2>
   <p>Cuando solicites la eliminación de tus datos, procederemos a eliminar:</p>
   <ul>
-    <li>Todos los mensajes intercambiados con el bot</li>
-    <li>Tu información de perfil almacenada</li>
-    <li>Historial de interacciones y conversaciones</li>
-    <li>Datos de uso y preferencias</li>
-    <li>Cualquier otra información personal asociada a tu cuenta</li>
+    <li>Las conversaciones que tuvimos por WhatsApp o por email</li>
+    <li>Tu nombre, tu teléfono y tu email</li>
+    <li>Cualquier otra información personal que nos hayas dado</li>
   </ul>
+  <p>Lo que escribes en Stepbot, el asistente del sitio, no llega a nosotros ni queda guardado, así que no hay nada que borrar. Los datos de navegación del sitio los guardan Microsoft Clarity y Meta (ver la sección 5 de la <a href="/politicas/">Política de Privacidad</a>): para borrarlos, elimina las cookies desde tu navegador y revisa la configuración de anuncios de tu cuenta de Facebook o Instagram.</p>
 
   <h2>3. Cómo Solicitar la Eliminación</h2>
   <h3>Método 1: Email Directo</h3>
   <ul>
-    <li>Envía un email a: plantillasnextstep@gmail.com</li>
+    <li>Envía un email a: {business.email}</li>
     <li>Asunto: "Solicitud de Eliminación de Datos - Nextstep"</li>
-    <li>Incluye: Tu nombre de usuario de Messenger o cualquier información que nos ayude a identificar tu cuenta</li>
+    <li>Incluye: el teléfono o el email con el que nos escribiste</li>
   </ul>
-  <h3>Método 2: A través del Bot</h3>
-  <p>Contacta directamente a través del bot de Messenger y solicita la eliminación de tus datos.</p>
+  <h3>Método 2: Por WhatsApp</h3>
+  <p>Escríbenos al {business.phoneDisplay}, desde el mismo número con el que nos contactaste, y pide la eliminación de tus datos.</p>
 
   <h2>4. Información Requerida para la Solicitud</h2>
   <p>Para procesar tu solicitud de eliminación, necesitamos:</p>
   <ul>
     <li>Tu nombre completo</li>
-    <li>Nombre de usuario de Messenger</li>
-    <li>Fecha aproximada de cuando comenzaste a usar el bot</li>
+    <li>El teléfono o el email con el que nos contactaste</li>
     <li>Cualquier información adicional que nos ayude a verificar tu identidad</li>
   </ul>
 
@@ -68,37 +65,19 @@ const updated = new Date().toLocaleDateString('es-AR', { year: 'numeric', month:
   </ul>
 
   <h2>7. Consecuencias de la Eliminación</h2>
-  <p>Una vez eliminados tus datos:</p>
-  <ul>
-    <li>No podrás acceder a conversaciones pasadas</li>
-    <li>Perderás cualquier configuración personalizada</li>
-    <li>Será necesario comenzar desde cero si decides usar el bot nuevamente</li>
-  </ul>
+  <p>Una vez eliminados tus datos, no podremos recuperar el historial de tus consultas. Si vuelves a escribirnos, empezaremos de cero, sin información de consultas anteriores.</p>
 
-  <h2>8. Reactivación</h2>
-  <p>Si decides usar Nextstep nuevamente después de eliminar tus datos:</p>
-  <ul>
-    <li>Será tratado como un usuario completamente nuevo</li>
-    <li>No tendremos acceso a ninguna información o conversación anterior</li>
-    <li>Deberás configurar nuevamente cualquier preferencia</li>
-  </ul>
-
-  <h2>9. Soporte y Consultas</h2>
+  <h2>8. Soporte y Consultas</h2>
   <p>Si tienes preguntas sobre el proceso de eliminación de datos:</p>
   <ul>
-    <li>Email: plantillasnextstep@gmail.com</li>
+    <li>Email: {business.email}</li>
     <li>Responderemos a tu consulta dentro de 48 horas hábiles</li>
   </ul>
 
-  <h2>10. Cumplimiento Legal</h2>
-  <p>Este proceso de eliminación cumple con:</p>
-  <ul>
-    <li>Reglamento General de Protección de Datos (GDPR)</li>
-    <li>Ley de Protección de Datos Personales local aplicable</li>
-    <li>Políticas de privacidad de Facebook/Meta</li>
-  </ul>
+  <h2>9. Cumplimiento Legal</h2>
+  <p>Este proceso sigue la Ley 25.326 de Protección de Datos Personales de Argentina.</p>
 
   <p class="note"><strong>Nota Importante:</strong> La eliminación de datos es permanente e irreversible. Asegúrate de guardar cualquier información importante antes de solicitar la eliminación.</p>
-  <p>Para cualquier consulta adicional, no dudes en contactarnos en: plantillasnextstep@gmail.com</p>
+  <p>Para cualquier consulta adicional, no dudes en contactarnos en: {business.email}</p>
   <p><a href="/politicas/">Ir a Política de Privacidad</a></p>
 </Page>

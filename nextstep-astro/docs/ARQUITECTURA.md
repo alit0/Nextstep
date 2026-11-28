@@ -135,9 +135,9 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Horarios**: el JSON-LD no incluye horario porque solo sabemos "jueves, mañana y tarde". Con los horarios
   exactos se suma `openingHoursSpecification`.
 - **Imagen para redes (`og-image.jpg`)**: es la del sitio anterior. Conviene una nueva con el diseño actual.
-- **Política de privacidad**: la sección 2.3 (Stepbot) se publicó el 27/11 con OK de Ale. Siguen las menciones al bot de Messenger, que según Ale nunca se usó; sacarlas requiere OK (texto legal).
-- **Fecha de "Eliminación de datos"**: el sitio anterior mostraba la fecha del día; aquí es la de compilación.
-  NO VERIFICADO cuál es la fecha real del texto.
+- **Textos legales**: el 27/11, con OK de Ale, se sumó Stepbot a la política de privacidad y se sacó el bot de
+  Messenger (nunca se usó) de las dos páginas legales. Eliminación de datos ahora cubre WhatsApp, email y las
+  herramientas de medición, y su fecha es fija (27/11/2026), ya no la de compilación.
 - **Hostinger AI Audit**: un bot que se hizo pasar por GPTBot recibió 429. Revisar en hPanel que los bots de
   búsqueda de IA no estén bloqueados (NO VERIFICADO desde acá).
 - **Search Console**: no hay verificación por etiqueta en el código; puede estar hecha por DNS. NO VERIFICADO.
