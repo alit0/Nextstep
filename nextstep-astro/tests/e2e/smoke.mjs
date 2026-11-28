@@ -38,7 +38,7 @@ try {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
 
     for (const path of ['/', '/preguntas/', '/politicas/', '/eliminacion-datos/']) {
       const res = await page.goto(BASE + path, { waitUntil: 'networkidle' });
@@ -121,7 +121,7 @@ try {
     const visible = await page.$$eval('.faq-item', (els) => els.filter((e) => !e.hidden).map((e) => e.id));
     check(visible.includes('futbol') && visible.length < 20, `${tag} FAQ filter finds "futbol" (${visible.length} shown)`);
 
-    check(errors.length === 0, `${tag} no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+    check(errors.length === 0, `${tag} no console errors or warnings${errors.length ? ': ' + errors.join(' | ') : ''}`);
     await ctx.close();
   }
 } finally {

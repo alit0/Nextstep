@@ -6,6 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+// The shared helpers run on every drawing, and not every drawing has every part
+// (the insole in step 04 has no pressure rings): an empty target list is expected.
+gsap.config({ nullTargetWarn: false });
 
 export { gsap, ScrollTrigger };
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

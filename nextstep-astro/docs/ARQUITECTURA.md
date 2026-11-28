@@ -63,8 +63,9 @@ tests/            unit (Node), build (HTML generado), e2e (Chrome)
 - `/preguntas/` publica las 114 respuestas como texto, con un buscador que usa el mismo motor que Stepbot.
 - `robots.txt` permite todo y nombra a los bots de búsqueda de IA.
 - `/llms.txt` se genera desde los mismos datos, así nunca queda desactualizado.
-- `.htaccess`: www → sin www, 404 real (el sitio anterior devolvía la home con código 200) y caché largo solo
-  para los archivos con hash de `/_astro/`.
+- `.htaccess`: www → sin www, `/sitemap.xml` → `/sitemap-index.xml`, 404 real (el sitio anterior devolvía la home
+  con código 200), HTML que revalida en cada visita (`FilesMatch`; un `<ElseIf>` por URL no funcionó en Hostinger)
+  y caché de un año solo para los archivos con hash de `/_astro/`.
 
 ## Movimiento y accesibilidad
 
@@ -97,6 +98,20 @@ Revisión de solo lectura con un subagente, más `npm audit` (0 vulnerabilidades
   Para pasar a modo bloqueante (cambiar `-Report-Only` por nada en `public/.htaccess`): abrir el sitio publicado,
   donde sí cargan Clarity y Meta, y confirmar que la consola no muestra avisos de CSP. Los dominios de Clarity
   y Meta salen de su documentación, no de una prueba con la analítica cargada: NO VERIFICADO hasta ese paso.
+
+## Publicación
+
+Publicado en Hostinger (`next-step.com.ar`, carpeta pública del dominio) el 27/11/2026 a la noche, con
+`hosting_deploy` del conector de Hostinger sobre `dist/`. El deploy reemplaza todo el contenido.
+Después de cada deploy hay que limpiar la caché (`hosting_cache_clear`): la CDN de Hostinger siguió sirviendo
+el `robots.txt` viejo hasta la purga.
+
+Copia del sitio React anterior, para volver atrás: `nextstep/backups/sitio-react-2026-11-27/` en el repo
+`D:/Proyectos` (commit `eb5eb08`). Los JPG se tomaron de `nextstep-react/dist-deploy` porque la CDN los sirve
+recomprimidos; los 29 archivos coinciden byte a byte con esa compilación.
+
+Medido en producción (Lighthouse 12.8.2, 27/11/2026): celular 99 / 97 / 100 / 100, LCP 1,4 s, TBT 20 ms, CLS 0;
+escritorio 100 / 97 / 100 / 100, LCP 0,5 s. Consola limpia con Clarity y Meta cargados, sin avisos de CSP.
 
 ## Mediciones (Lighthouse 12.8.2, compilación local, 27/11/2026)
 
