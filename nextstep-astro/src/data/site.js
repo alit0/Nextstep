@@ -25,7 +25,7 @@ export const business = {
   // Coordinates of Colón 365 as Google Maps shows them.
   geo: { lat: -34.350036, lng: -58.7927953 },
   days: 'Días de atención: jueves, mañana y tarde.',
-  otherDays: '¿No podés ese día? Escribinos: Marcos puede organizarse para otro día o ir a tu domicilio con el escáner.',
+  otherDays: '¿No podés ese día? Escribinos: nos podemos organizar para otro día o ir a tu domicilio con el escáner.',
   areaServed: ['Escobar', 'Garín', 'Maschwitz', 'Pilar', 'Campana', 'CABA'],
   social: {
     instagram: 'https://www.instagram.com/nextsteep',
