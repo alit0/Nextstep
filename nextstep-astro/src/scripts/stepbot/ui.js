@@ -94,7 +94,7 @@ function answer(f, byId) {
   if (rel.length) chips(rel, 'También te puede servir', byId);
 }
 function noMatch(q) {
-  const link = esc(whatsappUrl('Hola Marcos, tengo una consulta: ' + q));
+  const link = esc(whatsappUrl('Hola Marcos, vi la web y tengo una consulta: ' + q));
   bot(`<p>No encontré esa pregunta. Escribile por WhatsApp: te responde ${business.professional}, a cargo de tu evaluación.</p>
     <a class="btn btn-primary cb-wa" href="${link}" target="_blank" rel="noopener" data-wa-location="stepbot">${icon('whatsapp')}Preguntar por WhatsApp</a>
     <small>Se abre WhatsApp con tu pregunta ya escrita.</small>`);

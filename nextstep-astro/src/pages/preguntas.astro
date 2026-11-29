@@ -21,13 +21,13 @@ const faqSchema = {
   schema={[faqSchema]}
 >
   <h1 class="h2">Preguntas frecuentes</h1>
-  <p class="updated">Respondidas por {business.professional}. ¿No está tu duda? <a href={whatsappUrl('Hola Marcos, tengo una consulta')} target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+  <p class="updated">Respondidas por {business.professional}. ¿No está tu duda? <a href={whatsappUrl('Hola Marcos, vi la web y tengo una consulta')} target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
 
   <label class="faq-filter">
     <span>Buscar una pregunta</span>
     <input type="search" id="faqFilter" placeholder="Por ejemplo: precio, chicos, botines" autocomplete="off" />
   </label>
-  <p class="faq-empty" id="faqEmpty" hidden>No encontramos esa pregunta. <a href={whatsappUrl('Hola Marcos, tengo una consulta')} target="_blank" rel="noopener">Preguntanos por WhatsApp</a>.</p>
+  <p class="faq-empty" id="faqEmpty" hidden>No encontramos esa pregunta. <a href={whatsappUrl('Hola Marcos, vi la web y tengo una consulta')} target="_blank" rel="noopener">Preguntanos por WhatsApp</a>.</p>
 
   <div class="faq-list" id="faqList">
     {FAQ.map((f) => (

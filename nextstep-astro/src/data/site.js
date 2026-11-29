@@ -29,7 +29,7 @@ export const business = {
   areaServed: ['Escobar', 'Garín', 'Maschwitz', 'Pilar', 'Campana', 'CABA'],
   social: {
     instagram: 'https://www.instagram.com/nextsteep',
-    facebook: 'https://www.facebook.com/profile.php?id=61564477432169',
+    facebook: 'https://www.facebook.com/nextstep.arg',
   },
   rating: { value: '4,7', countLabel: 'más de 80 reseñas' },
   // Official Google Business Profile links, taken from the profile manager (2026-11-28).
@@ -39,7 +39,8 @@ export const business = {
   mapEmbedUrl: 'https://maps.google.com/maps?q=Col%C3%B3n%20365%2C%20Bel%C3%A9n%20de%20Escobar&z=16&output=embed',
 };
 
-export const BOOKING_MESSAGE = 'Hola Marcos, quiero pedir un turno';
+// "vi la web" lets Marcos tell web leads apart from Instagram ones in WhatsApp.
+export const BOOKING_MESSAGE = 'Hola Marcos, vi la web y quiero pedir un turno';
 
 export function whatsappUrl(message = BOOKING_MESSAGE) {
   return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
