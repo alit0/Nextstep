@@ -113,6 +113,11 @@ recomprimidos; los 29 archivos coinciden byte a byte con esa compilación.
 Medido en producción (Lighthouse 12.8.2, 27/11/2026): celular 99 / 97 / 100 / 100, LCP 1,4 s, TBT 20 ms, CLS 0;
 escritorio 100 / 97 / 100 / 100, LCP 0,5 s. Consola limpia con Clarity y Meta cargados, sin avisos de CSP.
 
+Medido de nuevo el 28/11/2026, después de las fuentes de respaldo con métricas ajustadas (`Inter Fallback` y
+`Outfit Fallback` en `global.css`): inicio en celular 100 / 97 / 100 / 100, CLS 0; `/preguntas/` 100 / 100 / 100 / 100,
+CLS 0 (antes 0,174, por el cambio de fuente). El pie tiene margen inferior para que los botones flotantes no tapen los
+links, y el sitio declara `color-scheme: only light`. Antes de cada deploy: `npm run test:all`.
+
 ## Mediciones (Lighthouse 12.8.2, compilación local, 27/11/2026)
 
 | Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
@@ -130,10 +135,16 @@ reales de campo (CrUX) aparecerán en Search Console unas semanas después de pu
 - **Pasos del estudio atenuados**: los pasos que todavía no llegaron se ven al 25 % durante la animación.
   Lighthouse lo marca como poco contraste. Es el diseño aprobado; se puede subir la opacidad si se prioriza
   la accesibilidad.
-- **Link de reseñas**: hoy es una búsqueda de Google Maps. Reemplazar por el link "Compartir" de la ficha
-  (`googleReviewsUrl` en `site.js`) cuando Marcos lo pase.
-- **Horarios**: el JSON-LD no incluye horario porque solo sabemos "jueves, mañana y tarde". Con los horarios
-  exactos se suma `openingHoursSpecification`.
+- **Link de reseñas** (28/11): la ficha oficial, `https://g.page/r/CfqO54unxBOyEBM` (y `/review` para escribir una).
+  También va en `sameAs`.
+- **Horarios** (30/11): el JSON-LD declara jueves de 9:00 a 18:30 (`openingHours` en `site.js`), igual que la ficha de
+  Google y la página de Facebook. El texto visible sigue diciendo "jueves, mañana y tarde".
+- **WhatsApp por canal** (29/11): los botones del sitio mandan "Hola Marcos, vi la web y…", así Marcos separa los
+  pacientes que llegan por la web. La ficha de Google no acepta texto precargado en su link de WhatsApp (probado el 30/11).
+  El link "Sitio web" de la ficha lleva `?utm_source=google&utm_medium=organic&utm_campaign=ficha`.
+- **Facebook**: la página activa es `facebook.com/nextstep.arg` (vinculada a Instagram @nextsteep). La de Olleros
+  ("Next Step Salud") no se administra desde la cuenta de Next Step.
+- **Sitio Wix viejo**: movido a la papelera de Wix el 30/11 (404 desde ese día; restaurable hasta el 28/02/2027).
 - **Imagen para redes (`og-image.jpg`)**: es la del sitio anterior. Conviene una nueva con el diseño actual.
 - **Textos legales**: el 27/11, con OK de Ale, se sumó Stepbot a la política de privacidad y se sacó el bot de
   Messenger (nunca se usó) de las dos páginas legales. Eliminación de datos ahora cubre WhatsApp, email y las

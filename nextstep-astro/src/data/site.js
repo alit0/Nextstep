@@ -25,6 +25,8 @@ export const business = {
   // Coordinates of Colón 365 as Google Maps shows them.
   geo: { lat: -34.350036, lng: -58.7927953 },
   days: 'Días de atención: jueves, mañana y tarde.',
+  // Same hours as the Google Business Profile (Saturday removed 2026-11-28, Marcos' request).
+  openingHours: { dayOfWeek: 'Thursday', opens: '09:00', closes: '18:30' },
   otherDays: '¿No podés ese día? Escribinos: nos podemos organizar para otro día o ir a tu domicilio con el escáner.',
   areaServed: ['Escobar', 'Garín', 'Maschwitz', 'Pilar', 'Campana', 'CABA'],
   social: {

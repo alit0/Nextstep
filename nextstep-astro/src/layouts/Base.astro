@@ -42,6 +42,7 @@ const businessSchema = {
     addressCountry: address.country,
   },
   geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lng },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...business.openingHours }],
   areaServed: business.areaServed.map((name) => ({ '@type': 'City', name })),
   paymentAccepted: 'Transferencia, efectivo, tarjeta (10 % de recargo)',
   currenciesAccepted: 'ARS',
