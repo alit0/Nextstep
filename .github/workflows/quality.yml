@@ -12,6 +12,9 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: nextstep-astro # the Astro site lives in a subfolder of the repo
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,6 +24,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: nextstep-astro/package-lock.json
 
       - name: Install
         run: npm ci
