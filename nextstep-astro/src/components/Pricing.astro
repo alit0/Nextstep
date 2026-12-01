@@ -1,0 +1,33 @@
+---
+// "Precios claros": three plans as cards (swipe carousel on phones) and payment conditions.
+import Icon from './Icon.astro';
+import { plans, conditions } from '../data/content.js';
+import { whatsappUrl } from '../data/site.js';
+---
+<section class="sec" id="precios">
+  <div class="wrap">
+    <h2 class="h2">Precios claros.</h2>
+    <p class="lead">Sin letra chica: esto es lo que incluye cada opción.</p>
+    <div class="plans">
+      {plans.map((p) => (
+        <article class:list={['plan', { 'plan-hl': p.highlight }]}>
+          {p.badge
+            ? <div class="plan-top"><h3 class="h3">{p.name}</h3><span class="badge">{p.badge}</span></div>
+            : <h3 class="h3">{p.name}</h3>}
+          <p class="price"><b>{p.price}</b><span>{p.unit}</span></p>
+          <p class="muted">{p.note}</p>
+          <ul>{p.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
+          <a class:list={['btn', p.highlight ? 'btn-primary' : 'btn-ghost']} href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno</a>
+        </article>
+      ))}
+    </div>
+    <div class="dots plan-dots" aria-hidden="true">{plans.map((_, i) => <i class:list={{ on: i === 0 }} />)}</div>
+    <div class="conds">
+      {conditions.map((c) => <div><b>{c.title}</b><span>{c.text}</span></div>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pricing.js';
+</script>

@@ -1,0 +1,100 @@
+---
+// Shared document shell: metadata, social previews, structured data, fonts and analytics.
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/outfit/latin-600.css';
+import '../styles/global.css';
+import { SITE_URL, business } from '../data/site.js';
+import { plans } from '../data/content.js';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page (for example the FAQ list). */
+  schema?: object[];
+  /** Pages with motion add the `js-motion` flag before first paint. */
+  motion?: boolean;
+  /** Keep this page out of search results (404). */
+  noindex?: boolean;
+}
+const { title, description, schema = [], motion = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = `${SITE_URL}/og-image.jpg`;
+
+const { address, geo } = business;
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': `${SITE_URL}/#business`,
+  name: business.name,
+  description: 'Estudio de la pisada y plantillas a medida. Un kinesiólogo con 14 años de experiencia estudia cómo pisás en una plataforma digital y diseña la plantilla para tu pie.',
+  url: `${SITE_URL}/`,
+  image: ogImage,
+  logo: `${SITE_URL}/assets/logo.png`,
+  telephone: business.phoneE164,
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: address.street,
+    addressLocality: address.city,
+    addressRegion: address.region,
+    postalCode: address.postalCode,
+    addressCountry: address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lng },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...business.openingHours }],
+  areaServed: business.areaServed.map((name) => ({ '@type': 'City', name })),
+  paymentAccepted: 'Transferencia, efectivo, tarjeta (10 % de recargo)',
+  currenciesAccepted: 'ARS',
+  makesOffer: plans.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    price: p.amount,
+    priceCurrency: 'ARS',
+  })),
+  sameAs: [business.social.instagram, business.social.facebook, business.googleReviewsUrl],
+};
+// JSON-LD goes inside <script>: escape '<' so no value can close the tag early.
+const jsonLd = JSON.stringify([businessSchema, ...schema]).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#1B7F75" />
+  <!-- Light-only design: stops Chrome's automatic dark theme from recoloring the page. -->
+  <meta name="color-scheme" content="only light" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/favicon-96x96.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content={business.name} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1091" />
+  <meta property="og:image:height" content="387" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  {motion && (
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+  )}
+  <script is:inline type="application/ld+json" set:html={jsonLd} />
+</head>
+<body>
+  <slot />
+  <script>
+    import { initAnalytics } from '../scripts/analytics.js';
+    initAnalytics();
+  </script>
+</body>
+</html>

@@ -1,6 +1,10 @@
 # Habilitar el módulo de reescritura
 RewriteEngine On
 
+# One canonical host: www -> apex (avoids duplicate pages in Google)
+RewriteCond %{HTTP_HOST} ^www\.next-step\.com\.ar$ [NC]
+RewriteRule ^(.*)$ https://next-step.com.ar/$1 [R=301,L]
+
 # Si el archivo o directorio solicitado no existe
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

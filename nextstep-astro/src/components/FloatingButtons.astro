@@ -1,0 +1,10 @@
+---
+// Phones: WhatsApp button (desktop uses the header CTA). Stepbot's launcher is added by its script.
+import Icon from './Icon.astro';
+import { whatsappUrl } from '../data/site.js';
+---
+<a class="wa-fab" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Pedir turno por WhatsApp"><Icon name="whatsapp" /></a>
+
+<script>
+  import '../scripts/stepbot/ui.js';
+</script>

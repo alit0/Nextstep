@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faFacebook, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import NextstepLogo from '../../assets/Nextstep.svg';
+import { whatsappUrl } from '../../lib/whatsapp.js';
 
 /**
  * Componente Header principal con navegación accesible
@@ -109,7 +110,7 @@ function Header() {
                 <span className="sr-only">Facebook</span>
               </a>
               <a 
-                href="https://wa.me/541124011312" 
+                href={whatsappUrl()} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Contáctanos por WhatsApp"
@@ -144,7 +145,7 @@ function Header() {
               <span className="sr-only">Facebook</span>
             </a>
             <a 
-              href="https://wa.me/541124011312" 
+              href={whatsappUrl()} 
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="Contáctanos por WhatsApp"

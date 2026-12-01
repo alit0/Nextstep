@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Pains from '../components/Pains.astro';
+import Study from '../components/Study.astro';
+import Insole from '../components/Insole.astro';
+import Pricing from '../components/Pricing.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import Booking from '../components/Booking.astro';
+import Footer from '../components/Footer.astro';
+import FloatingButtons from '../components/FloatingButtons.astro';
+---
+<Base
+  title="Plantillas a medida en Belén de Escobar · Next Step"
+  description="Estudio de la pisada y plantillas a medida en Belén de Escobar. Un kinesiólogo estudia cómo pisás en una plataforma digital y diseña la plantilla para tu pie. Atendemos en Colón 365, Belén de Escobar."
+  motion
+>
+  <Header />
+  <main id="top">
+    <Hero />
+    <Pains />
+    <Study />
+    <Insole />
+    <Pricing />
+    <Reviews />
+    <Faq />
+    <Booking />
+  </main>
+  <Footer />
+  <FloatingButtons />
+</Base>

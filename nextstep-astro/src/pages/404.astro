@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import { whatsappUrl } from '../data/site.js';
+---
+<Page title="Página no encontrada · Next Step" description="Esta página no existe." noindex>
+  <h1 class="h2">No encontramos esta página.</h1>
+  <p>Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+  <p><a href="/">Volver al inicio</a> · <a href="/preguntas/">Ver las preguntas frecuentes</a> · <a href={whatsappUrl()} target="_blank" rel="noopener">Pedir turno por WhatsApp</a></p>
+</Page>

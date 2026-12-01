@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs dist",
+    "build:deploy": "vite build --outDir dist-deploy --emptyOutDir && node scripts/prerender.mjs dist-deploy",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -29,6 +30,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
+    "playwright-core": "^1.65.1",
     "vite": "^7.1.0",
     "vite-plugin-compression2": "^2.2.0"
   }

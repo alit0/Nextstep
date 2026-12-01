@@ -21,6 +21,7 @@ import Services from './sections/Services';
 import GaitTypes from './sections/GaitTypes';
 import WhyChoose from './sections/WhyChoose';
 import Contact from './sections/Contact';
+import { whatsappUrl } from '../lib/whatsapp.js';
 
 // Importación de páginas legales
 const PrivacyPolicy = lazy(() => import('./sections/PrivacyPolicy'));
@@ -149,7 +150,7 @@ function App() {
             <div className="footer-info">
               <p>&copy; {new Date().getFullYear()} Next Step - Plantillas Digitalizadas a Medida</p>
               <p>
-                <Link to="/politicas" className="footer-link">Política de Privacidad</Link>
+                <Link to="/politicas/" className="footer-link">Política de Privacidad</Link>
               </p>
             </div>
             <div className="footer-social">
@@ -170,7 +171,7 @@ function App() {
                 <FontAwesomeIcon icon={faFacebook} title="Facebook" />
               </a>
               <a 
-                href="https://wa.me/541124011312" 
+                href={whatsappUrl()} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Contáctanos por WhatsApp"

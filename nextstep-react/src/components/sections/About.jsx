@@ -32,7 +32,7 @@ function About() {
 
           
           <div className="professional" aria-labelledby="professional-title">
-            <h4 id="professional-title">Nuestros Profesionales</h4>
+            <h4 id="professional-title">Nuestro Profesional</h4>
             <div className="professional-item">
               <h5>MARCOS VILLARREAL</h5>
               <p><strong>Lic. Terapia Física - Osteópata</strong></p>
@@ -44,19 +44,6 @@ function About() {
                 <li>Rehabilitación deportiva</li>
                 <li>Reaviliación neuropediatría</li>
                 <li>Evaluador interdisciplinario pediátrico</li>
-              </ul>
-            </div>
-
-            <div className="professional-item">
-              <h5>ACUÑA TEYRA ALEXIS GISSELL</h5>
-              <p><strong>Lic. Terapia Física - Osteópata</strong></p>
-              <p>Con múltiples certificaciones en:</p>
-              <ul aria-label="Certificaciones profesionales">
-                <li>Tapping Neuromuscular</li>
-                <li>Kinesiología deportiva aplicada al Running</li>
-                <li>Rehabilitación Postural</li>
-                <li>Técnica y evaluadora del estudio de marcha</li>
-                <li>Directora de instituto de Rehabilitación integral</li>
               </ul>
             </div>
           </div>

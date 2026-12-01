@@ -1,0 +1,29 @@
+---
+// "¿Qué te duele?": feet on a scanner; scrolling (or tapping) walks through the pains.
+import { pain } from '../scripts/art.js';
+import { pains } from '../data/content.js';
+---
+<section class="sec sec-alt" id="dolores">
+  <div class="wrap pain-in">
+    <div class="pain-art">
+      <div id="painArt" aria-hidden="true" set:html={pain()} />
+      <div class="pain-legend" aria-hidden="true"><span>Sin molestia</span><i></i><span>Dolor</span></div>
+    </div>
+    <div class="pain-list">
+      <h2 class="h2">¿Qué te duele?</h2>
+      <p class="pain-hint">Bajá y mirá dónde se carga tu pisada. Tocá un dolor para ir directo.</p>
+      <ol class="pains">
+        {pains.map((p, i) => (
+          <li class:list={['pain-item', { 'is-on': i === 0 }]} data-pain={p.key}>
+            <button class="pain-q" type="button" aria-expanded={i === 0 ? 'true' : 'false'}><span class="pain-n">{String(i + 1).padStart(2, '0')}</span><span>{p.title}</span></button>
+            <div class="pain-a"><p>{p.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pain.js';
+</script>

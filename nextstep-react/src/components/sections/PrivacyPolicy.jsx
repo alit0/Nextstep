@@ -98,7 +98,7 @@ function PrivacyPolicy({ showDeletionInstructions }) {
               <li>Oponerte al procesamiento de tus datos</li>
               <li>Solicitar la portabilidad de tus datos</li>
             </ul>
-            <p>Para ejercer estos derechos, contáctanos en: romero.sbn@gmail.com</p>
+            <p>Para ejercer estos derechos, contáctanos en: plantillasnextstep@gmail.com</p>
           </div>
           
           <div className="privacy-section">

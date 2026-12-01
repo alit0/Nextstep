@@ -1,0 +1,29 @@
+---
+// "La plantilla": illustrated insole (top view + the two real layers) and footwear answers.
+import { insole } from '../scripts/art.js';
+import { footwear, insoleFacts } from '../data/content.js';
+---
+<section class="sec sec-alt" id="plantilla">
+  <div class="wrap split">
+    <div class="insole-art" id="insoleArt" aria-hidden="true" set:html={insole()} />
+    <div class="insole-copy">
+      <p class="eyebrow">La plantilla</p>
+      <h2 class="h2">Hecha para tu pie, ajustada a tu calzado.</h2>
+      <p class="lead">Goma eva y resina termomoldeable, con la densidad que pide tu peso, tu altura y tu actividad. No es un bloque rígido.</p>
+      <div class="chips" role="tablist" aria-label="Calzado">
+        {footwear.map((f, i) => (
+          <button class:list={['chip', { 'is-on': i === 0 }]} type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-text={f.text}>{f.label}</button>
+        ))}
+      </div>
+      <p class="chip-text" id="chipText" aria-live="polite">{footwear[0].text}</p>
+      <p class="small muted">Contanos para qué la vas a usar: trabajo, deporte o el día a día. En sandalias es muy complejo, y en taco alto la hacemos para tu calzado de descanso.</p>
+      <div class="facts">
+        {insoleFacts.map((f) => <div><b class="h3">{f.value}</b><span>{f.label}</span></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/insole.js';
+</script>

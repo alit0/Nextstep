@@ -1,0 +1,33 @@
+---
+// Layout for text pages (questions, privacy, data deletion): header, a readable column, footer.
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
+const { title, description, schema, noindex } = Astro.props;
+---
+<Base title={title} description={description} schema={schema} noindex={noindex}>
+  <Header home={false} />
+  <main class="legal">
+    <div class="wrap">
+      <slot />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  .legal { padding: 120px 0 96px; }
+  .legal .wrap { max-width: calc(760px + 2 * var(--gutter)); }
+  .legal h1 { margin-bottom: 8px; }
+  .legal .updated { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+  .legal h2 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.25; margin: 40px 0 12px; }
+  .legal h3 { font-weight: 600; font-size: 17px; margin: 20px 0 8px; }
+  .legal p, .legal li { color: var(--ink); }
+  .legal p + p { margin-top: 12px; }
+  .legal ul { padding-left: 20px; display: grid; gap: 6px; margin-top: 8px; }
+  .legal a { color: var(--teal-700); }
+  .legal .note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) { .legal { padding: 96px 0 64px; } }
+</style>

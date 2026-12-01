@@ -1,0 +1,68 @@
+---
+// Every FAQ answer as real HTML, so Google and AI search bots (which read HTML only)
+// can find and quote them. Same source as Stepbot: src/data/faq.js.
+import Page from '../layouts/Page.astro';
+import { FAQ } from '../data/faq.js';
+import { business, whatsappUrl } from '../data/site.js';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Page
+  title="Preguntas frecuentes sobre plantillas y estudio de la pisada · Next Step"
+  description={`Las ${FAQ.length} preguntas que más nos hacen sobre el estudio de la pisada y las plantillas a medida en Belén de Escobar: precios, chicos, tiempos, calzado, obra social y más.`}
+  schema={[faqSchema]}
+>
+  <h1 class="h2">Preguntas frecuentes</h1>
+  <p class="updated">Respondidas por {business.professional}. ¿No está tu duda? <a href={whatsappUrl('Hola Marcos, vi la web y tengo una consulta')} target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+
+  <label class="faq-filter">
+    <span>Buscar una pregunta</span>
+    <input type="search" id="faqFilter" placeholder="Por ejemplo: precio, chicos, botines" autocomplete="off" />
+  </label>
+  <p class="faq-empty" id="faqEmpty" hidden>No encontramos esa pregunta. <a href={whatsappUrl('Hola Marcos, vi la web y tengo una consulta')} target="_blank" rel="noopener">Preguntanos por WhatsApp</a>.</p>
+
+  <div class="faq-list" id="faqList">
+    {FAQ.map((f) => (
+      <article class="faq-item" id={f.id}>
+        <h2>{f.q}</h2>
+        <p>{f.a}</p>
+      </article>
+    ))}
+  </div>
+</Page>
+
+<style>
+  .faq-filter { display: grid; gap: 8px; margin: 8px 0 32px; font-weight: 600; }
+  .faq-filter input { font: inherit; font-weight: 400; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq-filter input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .faq-item { padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 88px; }
+  .faq-item h2 { margin: 0 0 6px; font-size: 20px; }
+  .faq-item p { color: var(--muted); }
+  .faq-empty { margin-bottom: 24px; }
+</style>
+
+<script>
+  // Filter with the same typo-tolerant search Stepbot uses; without JavaScript, all answers stay visible.
+  import { FAQ } from '../data/faq.js';
+  import { createSearch, THRESHOLD } from '../scripts/stepbot/search.js';
+
+  const search = createSearch(FAQ);
+  const input = document.getElementById('faqFilter') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLElement>('.faq-item')];
+  const empty = document.getElementById('faqEmpty')!;
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { items.forEach((it) => { it.hidden = false; }); empty.hidden = true; return; }
+    const hits = new Set(search(q).filter((r) => r.s >= THRESHOLD * 0.6).map((r) => r.f.id));
+    items.forEach((it) => { it.hidden = !hits.has(it.id); });
+    empty.hidden = hits.size > 0;
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import { business } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="/assets/logo.png" alt="Next Step" width="132" height="40" loading="lazy" />
+    <p class="small muted">
+      © {year} {business.name} · <a href="/preguntas/">Preguntas frecuentes</a> · <a href="/politicas/">Políticas de privacidad</a>
+    </p>
+  </div>
+</footer>

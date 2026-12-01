@@ -5,6 +5,9 @@ import App from './components/App.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
 import DataDeletionPage from './pages/DataDeletionPage.jsx'
 import './index.css'
+import { initAnalytics } from './lib/analytics.js'
+
+initAnalytics();
 
 // Crear router con las flags futuras para evitar advertencias
 const router = createBrowserRouter(
@@ -24,8 +27,16 @@ const router = createBrowserRouter(
   }
 );
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root');
+const app = (
   <React.StrictMode>
     <RouterProvider router={router} />
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);
+
+// Prerendered pages already contain the markup: hydrate it instead of re-rendering.
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}
