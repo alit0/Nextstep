@@ -57,6 +57,7 @@ function trackWhatsAppClick(location) {
   if (window.fbq) window.fbq('track', 'Contact', { content_name: 'whatsapp', content_category: location });
 }
 
+/** @public Imported from a <script> in src/layouts/Base.astro, which knip cannot see. */
 export function initAnalytics() {
   // Prerendering, local development and automated tests never count as visits.
   const isProdHost = location.hostname === 'next-step.com.ar';

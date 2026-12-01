@@ -13,7 +13,11 @@
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "test:build": "astro build && node --test \"tests/build/*.test.mjs\"",
     "test:e2e": "node tests/e2e/smoke.mjs",
-    "test:all": "npm test && npm run test:build && npm run test:e2e"
+    "test:all": "npm test && npm run test:build && npm run test:e2e",
+    "typecheck": "tsc --noEmit",
+    "lint:dead": "knip",
+    "lint:dup": "jscpd",
+    "quality": "npm run typecheck && npm run lint:dead && npm run lint:dup && npm test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -24,6 +28,9 @@
     "lenis": "^1.1.13"
   },
   "devDependencies": {
-    "playwright-core": "^1.65.1"
+    "jscpd": "^5.4.3",
+    "knip": "^6.49.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2"
   }
 }
